@@ -2346,3 +2346,32 @@ html[data-theme="overdrive"] .research-card:hover {
 html[data-theme="overdrive"] .research-journal {
     color: #ffb347;
 }
+
+/* ========== CHILL GORILLA (tiny cutout perched just above the chatbot button) ========== */
+.gorilla-char {
+    position: fixed;
+    bottom: 82px;
+    right: 27px;
+    height: 38px;
+    z-index: 9;
+    pointer-events: none;
+    animation: gorilla-float 5s ease-in-out infinite;
+}
+
+.gorilla-figure {
+    display: block;
+    height: 100%;
+    width: auto;
+    filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes gorilla-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gorilla-char {
+        animation: none;
+    }
+}

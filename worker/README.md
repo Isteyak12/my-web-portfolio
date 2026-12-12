@@ -1,64 +1,46 @@
-# Portfolio chatbot — Cloudflare Worker
+# Portfolio chatbot (Cloudflare Workers AI)
 
-Small proxy that lets the site's chatbot call Claude without ever exposing an
-API key to the browser. The static site (GitHub Pages) calls this Worker's
-URL; the Worker calls `api.anthropic.com` using a key that only exists as a
-Cloudflare secret.
-
-## One-time setup
-
-1. Install the CLI (from this `worker/` directory):
-   ```
-   npm install
-   ```
-2. Log in to Cloudflare (opens a browser):
-   ```
-   npx wrangler login
-   ```
-3. Get an Anthropic API key from https://console.anthropic.com/settings/keys
-   and, while you're there, set a monthly spend limit on the account/workspace
-   — this Worker rate-limits by request shape, not by dollars, so a spend cap
-   is your real backstop against a runaway bill.
-4. Store the key as an encrypted Worker secret (you'll be prompted to paste
-   it — it is never written to a file or to git):
-   ```
-   npx wrangler secret put ANTHROPIC_API_KEY
-   ```
+The chat bubble on the site sends questions to this Worker. The Worker reads the
+live portfolio page (www.isteyak.com), gives that text to a Workers AI model
+(`@cf/google/gemma-4-26b-a4b-it`) as its only source of facts, and returns a
+short answer. If the Worker can't be reached, the site falls back to its
+built-in FAQ answers.
 
 ## Deploy
 
 ```
+cd worker
+npm install
+npx wrangler login
 npx wrangler deploy
 ```
 
-This prints the Worker's URL, e.g. `https://portfolio-chatbot.<your-subdomain>.workers.dev`.
-Copy it into `CHATBOT_API_URL` near the top of `assets/js/script.js`.
+That's it: Workers AI is connected through the `[ai]` binding in
+`wrangler.toml`, so there is no API key or secret to set.
 
-## Local dev
+## Run locally
+
+Serve the site on port 8000, then:
 
 ```
 npx wrangler dev
 ```
 
-Wrangler will prompt for the secret locally too (or create a `.dev.vars` file
-with `ANTHROPIC_API_KEY=...` — this file is already in `.gitignore`, **never**
-commit it).
+The chat window on `http://127.0.0.1:8000` talks to `http://127.0.0.1:8787`.
+Model calls still run on Cloudflare and count towards your daily Workers AI
+allowance.
 
-## Security notes
+## Safety notes
 
-- **The API key lives only as a Cloudflare secret.** It's not in
-  `wrangler.toml`, not in git, not returned in any response body.
-- **CORS/origin allowlist** (`ALLOWED_ORIGINS` in `src/index.js`) restricts
-  which sites can call this Worker. Update it if you add a preview domain.
-- **Upstream errors are not forwarded verbatim** — Anthropic error responses
-  can contain account-identifying details, so the Worker returns a generic
-  `502`/`500` instead of relaying `anthropicRes.body`.
-- **Message length and history size are capped** (`MAX_MESSAGE_LENGTH`,
-  `MAX_HISTORY_MESSAGES`) and `max_tokens` is capped at the Worker level, so a
-  single request can't balloon cost.
-- **Origin checking is not a strong auth boundary** — a non-browser client
-  can spoof the `Origin` header. For real abuse resistance (someone hitting
-  the Worker directly at volume), add a Cloudflare **Rate Limiting rule** in
-  the dashboard (Workers & Pages → your worker → Triggers/Security, or
-  Cloudflare → Rate Limiting Rules) scoped to this route. That's
-  dashboard-configured, not code, and stacks on top of everything here.
+- **No secrets.** The model is reached through the binding, so nothing
+  sensitive lives in the code, in git, or in the browser.
+- **Only your sites can use it.** Requests from other origins get `403`.
+- **Rate limited.** Each visitor gets 15 messages per 10 minutes, tracked in
+  memory only; nothing about visitors is stored.
+- **Grounded answers.** The model is told to answer only from the portfolio
+  text and to say it doesn't know otherwise.
+- **Errors stay private.** Model errors go to `wrangler tail` logs, never to
+  the visitor.
+- **Cost.** The free Workers plan includes a daily Workers AI allowance; when it
+  runs out, requests fail (and the site shows its FAQ answers) rather than
+  billing you.

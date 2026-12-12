@@ -28,7 +28,9 @@ document.querySelectorAll('.navbar a').forEach(link => {
     // Until then (or if the Worker is unreachable), the bot falls back to
     // the local keyword-matched FAQ below — no API key or backend involved
     // in that path.
-    const CHATBOT_API_URL = 'https://portfolio-chatbot.YOUR-SUBDOMAIN.workers.dev';
+    const CHATBOT_API_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+        ? 'http://127.0.0.1:8787'
+        : 'https://portfolio-chatbot.isteyakislam12.workers.dev';
     const MAX_HISTORY = 6;
     const REQUEST_TIMEOUT_MS = 15000;
 

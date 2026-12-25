@@ -1,0 +1,11 @@
+name = "portfolio-leaderboard"
+main = "src/index.js"
+compatibility_date = "2026-07-29"
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "Board"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Board"]

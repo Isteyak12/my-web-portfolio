@@ -5,6 +5,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createHeadControl } from './head-control.js?v=1';
+import { createLeaderboard } from './leaderboard.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const host = $('scene');
@@ -1062,6 +1064,7 @@ function startRun() {
     $('over-panel').hidden = true;
     hud.hidden = false;
     renderHud();
+    leaderboard.begin();
     sfx('start');
     renderer.domElement.focus?.();
 }
@@ -1078,8 +1081,11 @@ function endRun() {
     bestEl.textContent = isBest ? 'New best score!' : `Best score: ${state.best}`;
     bestEl.classList.toggle('new', isBest);
     hud.hidden = true;
+    $('retry-btn').before($('flight-setup'));
+    $('best-start').textContent = state.best;
     $('over-panel').hidden = false;
     $('retry-btn').focus();
+    leaderboard.finish(state.score);
 }
 
 function checkRing(ring) {
@@ -1119,10 +1125,10 @@ function steerFromPointer(clientX, clientY) {
     drone.target.set(clamp(nx * 16, -16, 16), clamp(11 + ny * 9, 3.5, 21));
 }
 host.addEventListener('pointermove', (e) => {
-    if (state.mode === 'play') steerFromPointer(e.clientX, e.clientY);
+    if (state.mode === 'play' && !head.ready) steerFromPointer(e.clientX, e.clientY);
 });
 host.addEventListener('pointerdown', (e) => {
-    if (state.mode === 'play') steerFromPointer(e.clientX, e.clientY);
+    if (state.mode === 'play' && !head.ready) steerFromPointer(e.clientX, e.clientY);
 });
 
 const KEYMAP = {
@@ -1139,8 +1145,84 @@ window.addEventListener('keyup', (e) => {
     if (KEYMAP[e.code]) keys.delete(KEYMAP[e.code]);
 });
 
-$('start-btn').addEventListener('click', startRun);
-$('retry-btn').addEventListener('click', startRun);
+// ---------- head tracking ----------
+const headCam = $('head-cam');
+const headStatus = $('head-status');
+const flyButtons = [$('start-btn'), $('retry-btn')];
+const setFlyDisabled = (off) => flyButtons.forEach((b) => { b.disabled = off; });
+const leaderboard = createLeaderboard({ store });
+const modeInputs = [...document.querySelectorAll('input[name="control"]')];
+const SENS_KEY = 'portal-flight-head-sensitivity';
+let calibrating = false;
+
+const head = createHeadControl({
+    video: $('head-video'),
+    overlay: $('head-overlay'),
+    stats: $('head-stats'),
+    onLost: (lost) => { $('head-lost').hidden = !lost; },
+    onFail: (message) => {
+        setControl('keys');
+        headStatus.textContent = `${message} Using keys and mouse instead.`;
+    },
+});
+
+async function setControl(mode) {
+    const useHead = mode === 'head';
+    modeInputs.forEach((input) => { input.checked = input.value === mode; });
+    document.body.classList.toggle('head-mode', useHead);
+    headCam.hidden = !useHead;
+    headStatus.textContent = '';
+    if (!useHead) {
+        head.stop();
+        $('head-lost').hidden = true;
+        setFlyDisabled(false);
+        return;
+    }
+    setFlyDisabled(true);
+    headStatus.textContent = 'Starting camera and loading the face model (a few MB the first time)…';
+    if (await head.start()) {
+        setFlyDisabled(false);
+        headStatus.textContent = 'Tracking. Try it: the drone already follows your head.';
+    }
+}
+modeInputs.forEach((input) => input.addEventListener('change', () => setControl(input.value)));
+
+const sens = $('head-sens');
+sens.value = store.get(SENS_KEY) || 1;
+head.sensitivity = Number(sens.value);
+sens.addEventListener('input', () => {
+    head.sensitivity = Number(sens.value);
+    store.set(SENS_KEY, sens.value);
+});
+
+async function recentre(duration) {
+    if (!head.ready || calibrating) return;
+    calibrating = true;
+    $('head-aim').hidden = false;
+    await head.calibrate(duration);
+    $('head-aim').hidden = true;
+    calibrating = false;
+}
+headCam.addEventListener('click', () => recentre(500));
+window.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'player-name' && e.code === 'KeyC' && !e.repeat && !e.ctrlKey && !e.metaKey) recentre(500);
+});
+window.addEventListener('pagehide', () => { if (head.ready) setControl('keys'); });
+
+async function takeOff() {
+    if (calibrating || state.mode === 'play' || !leaderboard.check()) return;
+    if (head.ready) {
+        ensureAudio(); // must happen inside the click, before the wait below
+        $('start-panel').hidden = true;
+        $('over-panel').hidden = true;
+        await recentre(1300);
+    }
+    startRun();
+}
+flyButtons.forEach((b) => b.addEventListener('click', takeOff));
+$('player-name').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !flyButtons[0].disabled) takeOff();
+});
 $('best-start').textContent = state.best;
 
 // ---------- post-processing ----------
@@ -1174,20 +1256,26 @@ function update(dt, t) {
         state.speed = Math.min(44, 22 + state.score * 0.45);
         const kx = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0);
         const ky = (keys.has('up') ? 1 : 0) - (keys.has('down') ? 1 : 0);
-        if (kx || ky) {
+        if (head.tracking) {
+            drone.target.set(head.x * 16, clamp(11 + head.y * 9, 3.5, 21));
+        } else if (kx || ky) {
             drone.target.x = clamp(drone.target.x + kx * 16 * dt, -16, 16);
             drone.target.y = clamp(drone.target.y + ky * 12 * dt, 3.5, 21);
         }
     } else {
         state.speed += ((state.mode === 'over' ? 8 : 14) - state.speed) * Math.min(1, dt * 1.5);
-        drone.target.set(Math.sin(t * 0.35) * 6, 10 + Math.sin(t * 0.6) * 2);
+        if (head.tracking) drone.target.set(head.x * 16, clamp(11 + head.y * 9, 3.5, 21));
+        else drone.target.set(Math.sin(t * 0.35) * 6, 10 + Math.sin(t * 0.6) * 2);
     }
 
     // springy lateral/vertical response, constant forward speed
-    const ax = (drone.target.x - drone.pos.x) * 3 - drone.vel.x;
-    const ay = (drone.target.y - drone.pos.y) * 3 - drone.vel.y;
-    drone.vel.x += ax * Math.min(1, dt * 4);
-    drone.vel.y += ay * Math.min(1, dt * 4);
+    // (head tracking is already smoothed, so it gets a much tighter spring to stay in sync)
+    const pull = head.tracking ? 9 : 3;
+    const grip = head.tracking ? 30 : 4;
+    const ax = (drone.target.x - drone.pos.x) * pull - drone.vel.x;
+    const ay = (drone.target.y - drone.pos.y) * pull - drone.vel.y;
+    drone.vel.x += ax * Math.min(1, dt * grip);
+    drone.vel.y += ay * Math.min(1, dt * grip);
     drone.pos.x += drone.vel.x * dt;
     drone.pos.y += drone.vel.y * dt;
     const prevZ = drone.pos.z;

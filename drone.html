@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/drone.css?v=2">
+    <link rel="stylesheet" href="assets/css/drone.css?v=4">
     <script type="importmap">
         {
             "imports": {
@@ -46,25 +46,72 @@
     <div id="popups" aria-live="polite"></div>
 
     <section class="panel" id="start-panel" aria-labelledby="start-title">
-        <p class="kicker">Night flight trial</p>
-        <h1 id="start-title">Portal Flight</h1>
-        <p class="lede">Thread a quadcopter through glowing portals along a seaside corniche at night: palm-lined promenade, light-streaked traffic and a city skyline. Miss three and the run is over.</p>
-        <ul class="controls">
-            <li><kbd>Mouse</kbd> or <kbd>drag</kbd> to steer</li>
-            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys work too</li>
-            <li>Dead-centre is a <strong>Perfect</strong> bonus &middot; gold portals are +3</li>
-        </ul>
-        <button type="button" class="cta" id="start-btn">Take off</button>
-        <p class="best">Best score: <span id="best-start">0</span></p>
+        <div class="panel-info">
+            <p class="kicker">Night flight trial</p>
+            <h1 id="start-title">Portal Flight</h1>
+            <p class="lede">Thread a quadcopter through glowing portals along a seaside corniche at night. Miss three and the run is over.</p>
+            <ul class="controls">
+                <li class="for-keys"><kbd>Mouse</kbd> or <kbd>drag</kbd> to steer</li>
+                <li class="for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys work too</li>
+                <li class="for-head">Turn or lean your head left, right, up and down to steer</li>
+                <li class="for-head"><kbd>C</kbd> or tap the camera view to re-centre</li>
+                <li>Dead-centre is a <strong>Perfect</strong> bonus &middot; gold portals are +3</li>
+            </ul>
+        </div>
+        <div class="panel-action">
+            <!-- drone3d.js moves this block to the game-over panel and back, so both offer the same choices -->
+            <div id="flight-setup">
+                <fieldset class="modes">
+                    <legend>Fly with</legend>
+                    <label><input type="radio" name="control" value="keys" checked><span>Keys / mouse</span></label>
+                    <label><input type="radio" name="control" value="head"><span>My head (camera)</span></label>
+                </fieldset>
+                <div class="for-head head-setup">
+                    <label class="sens">Sensitivity <input type="range" id="head-sens" min="0.6" max="1.8" step="0.1" value="1"></label>
+                    <p class="privacy">Your video is processed on this device and never recorded or uploaded.</p>
+                </div>
+                <p class="head-status" id="head-status" role="status"></p>
+                <fieldset class="modes">
+                    <legend>Play as</legend>
+                    <label><input type="radio" name="play-as" value="guest" checked><span>Guest</span></label>
+                    <label><input type="radio" name="play-as" value="board"><span>Leaderboard</span></label>
+                </fieldset>
+                <div class="for-board">
+                    <label class="name-field">Name <input type="text" id="player-name" maxlength="16" autocomplete="nickname" spellcheck="false" aria-describedby="name-note name-error"></label>
+                    <p class="privacy" id="name-note">Shown publicly with your best score, then erased at midnight (Toronto time).</p>
+                    <p class="name-error" id="name-error" role="alert"></p>
+                </div>
+            </div>
+            <button type="button" class="cta" id="start-btn">Take off</button>
+            <p class="best">Best score: <span id="best-start">0</span></p>
+        </div>
     </section>
 
     <section class="panel" id="over-panel" aria-labelledby="over-title" hidden>
-        <p class="kicker">Flight ended</p>
-        <h1 id="over-title">Signal lost</h1>
-        <p class="final">Score <span id="final-score">0</span></p>
-        <p class="best" id="over-best"></p>
-        <button type="button" class="cta" id="retry-btn">Fly again</button>
+        <div class="panel-info">
+            <p class="kicker">Flight ended</p>
+            <h1 id="over-title">Signal lost</h1>
+            <p class="final">Score <span id="final-score">0</span></p>
+            <p class="best" id="over-best"></p>
+            <div class="board">
+                <h2>Today's top 10</h2>
+                <ol id="board-list" tabindex="0" aria-label="Today's top 10"></ol>
+                <p id="board-note" role="status"></p>
+            </div>
+        </div>
+        <div class="panel-action">
+            <button type="button" class="cta" id="retry-btn">Fly again</button>
+        </div>
     </section>
+
+    <!-- Head tracking: camera preview and the "look here" calibration dot -->
+    <button type="button" class="head-cam" id="head-cam" aria-label="Re-centre head tracking" hidden>
+        <video id="head-video" muted playsinline></video>
+        <canvas id="head-overlay" width="176" height="132"></canvas>
+        <span class="head-stats" id="head-stats">loading</span>
+    </button>
+    <div class="head-aim" id="head-aim" role="status" hidden><i></i><span>Look at the dot and hold still</span></div>
+    <div class="head-lost" id="head-lost" role="status" hidden>Can't see your face. Keys still work.</div>
 
     <!-- Vertical music player -->
     <div class="fm-player" id="fm-player" data-video="RX7fZ5I709Y" data-start="21">
@@ -106,7 +153,7 @@
     </noscript>
 
     <script src="assets/js/music-player.js?v=2"></script>
-    <script type="module" src="assets/js/drone3d.js?v=16"></script>
+    <script type="module" src="assets/js/drone3d.js?v=18"></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2f9db2d2735f4aea80cba66786c808f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 

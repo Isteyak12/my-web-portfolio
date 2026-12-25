@@ -227,8 +227,12 @@ body.hit::after {
     position: fixed;
     left: 50%;
     top: 50%;
-    z-index: 6;
+    z-index: 11;
     width: min(440px, calc(100% - 32px));
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     transform: translate(-50%, -50%);
     padding: 28px 26px;
     text-align: center;
@@ -311,6 +315,274 @@ kbd {
     transform: translateY(1px);
 }
 
+.cta:disabled {
+    opacity: 0.5;
+    cursor: progress;
+    transform: none;
+}
+
+/* ---------- head tracking ---------- */
+.modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 0 0 16px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.modes legend {
+    padding: 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.modes input {
+    position: absolute;
+    opacity: 0;
+}
+
+.modes span {
+    display: block;
+    padding: 10px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.modes input:checked + span {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.modes input:focus-visible + span,
+.head-cam:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+body:not(.head-mode) .for-head,
+body:not(.board-mode) .for-board,
+body.head-mode .for-keys {
+    display: none;
+}
+
+.sens {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.sens input {
+    accent-color: var(--amber);
+}
+
+.privacy,
+.head-status {
+    margin: 10px 0 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.head-status {
+    color: var(--amber);
+}
+
+.head-status:empty,
+.name-error:empty,
+#board-note:empty {
+    display: none;
+}
+
+.name-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.name-field input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font: 600 16px var(--font-ui);
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.name-field input:focus-visible,
+.board ol:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+.name-error {
+    margin: -6px 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ff8fa3;
+}
+
+/* ---------- leaderboard ---------- */
+.board {
+    margin: 18px 0;
+}
+
+.board h2 {
+    margin: 0 0 8px;
+    font: 600 15px var(--font-display);
+}
+
+.board ol {
+    max-height: 190px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    list-style: none;
+    counter-reset: rank;
+    font-size: 14px;
+    text-align: left;
+}
+
+.board li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    counter-increment: rank;
+}
+
+.board li::before {
+    content: counter(rank);
+    width: 20px;
+    color: var(--muted);
+}
+
+.board li span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.board li.you {
+    color: #1d0e00;
+    background: var(--amber);
+}
+
+.board li.you::before {
+    color: inherit;
+}
+
+#board-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Side by side when there's room, so the panel stays short enough not to scroll. */
+@media (min-width: 720px) {
+    .panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+        width: min(780px, calc(100% - 32px));
+    }
+}
+
+.head-cam {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 5;
+    width: 176px;
+    padding: 0;
+    overflow: hidden;
+    background: #0b0f17;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.head-cam video,
+.head-cam canvas {
+    display: block;
+    width: 100%;
+    transform: scaleX(-1);
+}
+
+.head-cam canvas {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+.head-stats {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 3px 7px;
+    font: 600 11px var(--font-ui);
+    color: var(--text);
+    background: rgba(10, 14, 22, 0.75);
+    border-radius: 6px;
+}
+
+.head-aim {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    transform: translate(-50%, -9px);
+    font-weight: 600;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+.head-aim i {
+    width: 18px;
+    height: 18px;
+    background: var(--amber);
+    border: 3px solid #fff;
+    border-radius: 50%;
+}
+
+.head-lost {
+    position: fixed;
+    left: 50%;
+    top: 76px;
+    z-index: 5;
+    padding: 9px 16px;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(150, 20, 45, 0.85);
+    border-radius: 999px;
+}
+
+.head-cam[hidden],
+.head-aim[hidden],
+.head-lost[hidden] {
+    display: none;
+}
+
 .final {
     margin: 4px 0 6px;
     font: 600 20px var(--font-display);
@@ -372,6 +644,14 @@ kbd {
 
     .panel {
         padding: 22px 18px;
+    }
+
+    .head-cam {
+        width: 112px;
+    }
+
+    .head-lost {
+        top: 136px;
     }
 }
 

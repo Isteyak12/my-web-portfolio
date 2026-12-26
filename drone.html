@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/drone.css?v=4">
+    <link rel="stylesheet" href="assets/css/drone.css?v=5">
     <script type="importmap">
         {
             "imports": {
@@ -27,6 +27,7 @@
     <header class="topbar">
         <a href="/" class="chip">&larr; portfolio</a>
         <a href="/cafe" class="chip">pixel café</a>
+        <span class="chip edition-tag" id="edition-tag" hidden><span aria-hidden="true">❄</span> CUSEC Edition</span>
         <button type="button" class="chip" id="sound-btn" aria-pressed="true">sound on</button>
     </header>
 
@@ -47,9 +48,9 @@
 
     <section class="panel" id="start-panel" aria-labelledby="start-title">
         <div class="panel-info">
-            <p class="kicker">Night flight trial</p>
+            <p class="kicker" data-cusec="❄ CUSEC Edition">Night flight trial</p>
             <h1 id="start-title">Portal Flight</h1>
-            <p class="lede">Thread a quadcopter through glowing portals along a seaside corniche at night. Miss three and the run is over.</p>
+            <p class="lede" data-cusec="Thread a quadcopter through glowing wreaths over a snowy Montréal riverfront at Christmas. Miss three and the run is over.">Thread a quadcopter through glowing portals along a seaside corniche at night. Miss three and the run is over.</p>
             <ul class="controls">
                 <li class="for-keys"><kbd>Mouse</kbd> or <kbd>drag</kbd> to steer</li>
                 <li class="for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys work too</li>
@@ -89,7 +90,7 @@
 
     <section class="panel" id="over-panel" aria-labelledby="over-title" hidden>
         <div class="panel-info">
-            <p class="kicker">Flight ended</p>
+            <p class="kicker" data-cusec="❄ CUSEC Edition">Flight ended</p>
             <h1 id="over-title">Signal lost</h1>
             <p class="final">Score <span id="final-score">0</span></p>
             <p class="best" id="over-best"></p>
@@ -153,7 +154,9 @@
     </noscript>
 
     <script src="assets/js/music-player.js?v=2"></script>
-    <script type="module" src="assets/js/drone3d.js?v=18"></script>
+    <!-- starts the location check while the 3D library is still downloading -->
+    <script type="module" src="assets/js/edition.js?v=1"></script>
+    <script type="module" src="assets/js/drone3d.js?v=19"></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2f9db2d2735f4aea80cba66786c808f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 

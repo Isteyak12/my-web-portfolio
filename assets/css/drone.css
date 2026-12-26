@@ -74,6 +74,24 @@ body {
     outline-offset: 3px;
 }
 
+.edition-tag {
+    padding: 9px 18px;
+    font: 700 17px/1 var(--font-display);
+    color: #0d1a33;
+    box-shadow: 0 0 22px rgba(191, 224, 255, 0.55);
+    background: linear-gradient(135deg, #ffffff, #bfe0ff);
+    border-color: #ffffff;
+    cursor: default;
+}
+
+.edition-tag:hover {
+    background: linear-gradient(135deg, #ffffff, #bfe0ff);
+}
+
+.edition-tag[hidden] {
+    display: none;
+}
+
 #sound-btn {
     margin-left: auto;
 }
@@ -254,6 +272,20 @@ body.hit::after {
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--amber);
+}
+
+.cusec .kicker {
+    width: fit-content;
+    margin: 0 auto 14px;
+    padding: 9px 18px;
+    font: 700 clamp(20px, 5vw, 26px)/1 var(--font-display);
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    color: #0d1a33;
+    background: linear-gradient(135deg, #ffffff, #bfe0ff);
+    border-radius: 999px;
+    box-shadow: 0 0 28px rgba(191, 224, 255, 0.5);
 }
 
 .panel h1 {
@@ -652,6 +684,16 @@ body.head-mode .for-keys {
 
     .head-lost {
         top: 136px;
+    }
+
+    /* the edition badge wraps the top bar onto a second row */
+    .cusec .hud-score,
+    .cusec .hud-shields {
+        top: 108px;
+    }
+
+    .cusec .head-lost {
+        top: 180px;
     }
 }
 

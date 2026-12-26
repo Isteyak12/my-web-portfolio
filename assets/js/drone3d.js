@@ -7,6 +7,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createHeadControl } from './head-control.js?v=1';
 import { createLeaderboard } from './leaderboard.js?v=1';
+import { CUSEC } from './edition.js?v=1';
+
+// winter scenery, only downloaded for the CUSEC edition
+const winter = CUSEC ? await import('./winter.js?v=1') : null;
 
 const $ = (id) => document.getElementById(id);
 const host = $('scene');
@@ -60,8 +64,8 @@ function canvasTex(w, h, draw, repeat = false) {
     return t;
 }
 
-scene.background = new THREE.Color(0x061a22);
-scene.fog = new THREE.Fog(0x103338, 120, 950);
+scene.background = new THREE.Color(winter ? 0x0a0f22 : 0x061a22);
+scene.fog = new THREE.Fog(winter ? 0x39406a : 0x103338, 120, 950);
 
 const skyGroup = new THREE.Group();
 scene.add(skyGroup);
@@ -71,13 +75,8 @@ const dome = new THREE.Mesh(
         side: THREE.BackSide, fog: false, depthWrite: false,
         map: canvasTex(4, 256, (g, w, h) => {
             const grad = g.createLinearGradient(0, 0, 0, h);
-            grad.addColorStop(0, '#03101a');
-            grad.addColorStop(0.3, '#08202e');
-            grad.addColorStop(0.46, '#17384a');
-            grad.addColorStop(0.5, '#6a3a2a');
-            grad.addColorStop(0.53, '#173a40');
-            grad.addColorStop(0.6, '#0a2228');
-            grad.addColorStop(1, '#04120f');
+            const stops = winter ? winter.SKY : [[0, '#03101a'], [0.3, '#08202e'], [0.46, '#17384a'], [0.5, '#6a3a2a'], [0.53, '#173a40'], [0.6, '#0a2228'], [1, '#04120f']];
+            stops.forEach(([at, color]) => grad.addColorStop(at, color));
             g.fillStyle = grad;
             g.fillRect(0, 0, w, h);
         }),
@@ -144,7 +143,7 @@ scene.environment = pmrem.fromScene(scene, 0, 0.1, 10000).texture;
 
 const moonLight = new THREE.DirectionalLight(0xb4c6ff, 0.9);
 scene.add(moonLight, moonLight.target);
-scene.add(new THREE.HemisphereLight(0x3f6f8a, 0x6a3a1e, 1.1));
+scene.add(winter ? new THREE.HemisphereLight(0x8fa6dc, 0x5a5f86, 1.2) : new THREE.HemisphereLight(0x3f6f8a, 0x6a3a1e, 1.1));
 // soft fill from behind the camera so the drone still reads clearly at night
 const fillLight = new THREE.DirectionalLight(0xc9dcff, 0.9);
 scene.add(fillLight, fillLight.target);
@@ -231,15 +230,14 @@ function strip(x0, x1, y, color, extra = {}) {
 // Matte on purpose: a glossy surface mirrors the moon and sky at this low angle and washes the teal out.
 const seaGlow = canvasTex(1024, 1, (g, w) => {
     const grad = g.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, '#0a3d38');
-    grad.addColorStop(0.94, '#0c4f48');
-    grad.addColorStop(0.975, '#11695e');
-    grad.addColorStop(1, '#1a8c7a');
+    const stops = winter ? winter.RIVER : [[0, '#0a3d38'], [0.94, '#0c4f48'], [0.975, '#11695e'], [1, '#1a8c7a']];
+    stops.forEach(([at, color]) => grad.addColorStop(at, color));
     g.fillStyle = grad;
     g.fillRect(0, 0, w, 1);
 });
-strip(-1800, -12, -0.6, 0x000000).material = new THREE.MeshLambertMaterial({ color: 0x0a2a28, emissive: 0xffffff, emissiveMap: seaGlow, emissiveIntensity: 0.32 });
-strip(-12, 1200, -0.05, 0x17191e);
+strip(-1800, -12, -0.6, 0x000000).material = new THREE.MeshLambertMaterial({ color: winter ? 0x0e2038 : 0x0a2a28, emissive: 0xffffff, emissiveMap: seaGlow, emissiveIntensity: 0.32 });
+const SNOW = 0xaebbd6;
+strip(-12, 1200, -0.05, winter ? SNOW : 0x17191e);
 const pavingTex = canvasTex(64, 64, (g) => {
     g.fillStyle = '#8f7f68';
     g.fillRect(0, 0, 64, 64);
@@ -251,7 +249,7 @@ const pavingTex = canvasTex(64, 64, (g) => {
     }
 }, true);
 pavingTex.repeat.set(3, 750);
-strip(-10, 2, 0.12, 0xffffff, { map: pavingTex, emissive: 0x211810, roughness: 0.8 });
+strip(-10, 2, 0.12, winter ? SNOW : 0xffffff, winter ? { roughness: 1 } : { map: pavingTex, emissive: 0x211810, roughness: 0.8 });
 const muralTex = canvasTex(32, 256, (g) => {
     const cols = ['#b98a4f', '#5f8f99', '#a8615d', '#7a9a64', '#c2a95f', '#857399'];
     for (let y = 0; y < 256; y += 16) {
@@ -262,11 +260,11 @@ const muralTex = canvasTex(32, 256, (g) => {
     }
 }, true);
 muralTex.repeat.set(1, 120);
-strip(-0.6, 1.4, 0.14, 0xffffff, { map: muralTex, emissive: 0x231a12, emissiveMap: muralTex, emissiveIntensity: 0.35 });
-strip(2, 6, 0.1, 0x1b3a1d, { roughness: 1 });
-strip(6, 26, 0.06, 0x121419, { roughness: 0.6, metalness: 0.2 });
-strip(15, 17, 0.25, 0x2a2b30);
-strip(26, 30, 0.12, 0x3a3b42);
+if (!winter) strip(-0.6, 1.4, 0.14, 0xffffff, { map: muralTex, emissive: 0x231a12, emissiveMap: muralTex, emissiveIntensity: 0.35 });
+strip(2, 6, 0.1, winter ? SNOW : 0x1b3a1d, { roughness: 1 });
+strip(6, 26, 0.06, winter ? 0x252a36 : 0x121419, { roughness: 0.6, metalness: 0.2 });
+strip(15, 17, 0.25, winter ? SNOW : 0x2a2b30);
+strip(26, 30, 0.12, winter ? SNOW : 0x3a3b42);
 
 // seawall boulders
 instanced(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0x2d2e33, roughness: 1, flatShading: true }),
@@ -343,9 +341,9 @@ for (let z = -TILE / 2; z < TILE / 2; z += 12) {
     palmBase.push({ x: 16, z: z + 3, s: sr(0.95, 1.2), lean: sr(-0.05, 0.05), ry: sr(0, 6) });
 }
 const palms = [];
-OFFSETS.forEach((off) => palmBase.forEach((p) => palms.push(mat4(p.x, 0, p.z + off, p.s, p.s, p.s, p.lean, p.ry, p.lean * 0.6))));
-const tealUp = radialTex('60,220,210');
-const violetUp = radialTex('170,110,255');
+if (!winter) OFFSETS.forEach((off) => palmBase.forEach((p) => palms.push(mat4(p.x, 0, p.z + off, p.s, p.s, p.s, p.lean, p.ry, p.lean * 0.6))));
+const tealUp = radialTex(winter ? '255,170,90' : '60,220,210');
+const violetUp = radialTex(winter ? '120,170,255' : '170,110,255');
 const upTeal = [];
 const upViolet = [];
 OFFSETS.forEach((off) => palmBase.forEach((p, i) => {
@@ -353,11 +351,11 @@ OFFSETS.forEach((off) => palmBase.forEach((p, i) => {
 }));
 instanced(poolGeo, glowMat(tealUp, 0xffffff, 0.55), upTeal);
 instanced(poolGeo, glowMat(violetUp, 0xffffff, 0.5), upViolet);
-instanced(trunkGeo, new THREE.MeshStandardMaterial({ color: 0x7a6142, emissive: 0x24170b, roughness: 0.9 }), palms);
-instanced(crownGeo, new THREE.MeshStandardMaterial({ color: 0x3f5f30, emissive: 0x0a1407, roughness: 0.85 }), palms);
+if (!winter) instanced(trunkGeo, new THREE.MeshStandardMaterial({ color: 0x7a6142, emissive: 0x24170b, roughness: 0.9 }), palms);
+if (!winter) instanced(crownGeo, new THREE.MeshStandardMaterial({ color: 0x3f5f30, emissive: 0x0a1407, roughness: 0.85 }), palms);
 
 // garden shrubs
-instanced(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0x1f4a22, emissive: 0x0a1608, roughness: 1, flatShading: true }),
+if (!winter) instanced(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0x1f4a22, emissive: 0x0a1608, roughness: 1, flatShading: true }),
     along(3, (z) => mat4(sr(2.8, 5.2), 0.5, z + sr(-1, 1), sr(0.6, 1.1), sr(0.5, 0.9), sr(0.6, 1.1), 0, sr(0, 3))));
 
 // lane dashes
@@ -488,7 +486,7 @@ function facadeTextures(style, seed) {
     return { map, emissive };
 }
 
-const STYLES = {
+const STYLES = winter ? winter.STYLES : {
     sandstone: {
         wall: '#d2a878', slab: '#b08658', frame: '#ecd2ad', recess: '#2b2620', wallGlow: '#1c150d',
         windowColors: ['#ffb066', '#ffc98a', '#ff9a4d'], lit: 0.42, balcony: true,
@@ -506,10 +504,10 @@ const STYLES = {
         windowColors: ['#ffb070', '#7fd6cc', '#ffc890', '#5fbfb6'], floorLit: 0.5,
     },
 };
-const ledEdge = new THREE.MeshBasicMaterial({ color: hdr(0x2fd6c4, 1.8) });
+const ledEdge = new THREE.MeshBasicMaterial({ color: hdr(winter ? 0x9cc8ff : 0x2fd6c4, 1.8) });
 const ledCrown = new THREE.MeshBasicMaterial({ color: hdr(0xff7a3a, 2) });
 const aviation = new THREE.MeshBasicMaterial({ color: hdr(0xff2030, 6) });
-const VARIANTS = [
+const VARIANTS = winter ? winter.VARIANTS : [
     { w: 16, d: 14, h: 24, style: 'sandstone', seed: 3 },
     { w: 14, d: 12, h: 38, style: 'stucco', seed: 5 },
     { w: 18, d: 16, h: 52, style: 'terracotta', seed: 9 },
@@ -565,7 +563,7 @@ const shopTex = canvasTex(256, 32, (g) => {
     g.fillRect(0, 3, 256, 2);
 }, true);
 const shopMat = new THREE.MeshStandardMaterial({ color: 0x2a241e, emissive: 0xffffff, emissiveMap: shopTex, emissiveIntensity: 0.9, roughness: 0.6 });
-const capMat = new THREE.MeshStandardMaterial({ color: 0x3a3632, roughness: 0.9 });
+const capMat = new THREE.MeshStandardMaterial({ color: winter ? SNOW : 0x3a3632, roughness: 0.9 });
 const towerEdges = [];
 const towerBands = [];
 const towerTops = [];
@@ -593,10 +591,11 @@ VARIANTS.forEach((v) => {
     // rooftop cornice / parapet
     const cap = new THREE.BoxGeometry(v.w + 0.4, 0.7, v.d + 0.4);
     cap.translate(0, v.h + 0.35, 0);
-    instanced(cap, style.glass ? poleMat : capMat, ms.map((e) => e.m));
+    instanced(cap, style.glass && !winter ? poleMat : capMat, ms.map((e) => e.m));
+    if (v.stairs) instanced(winter.stairs(v), poleMat, ms.map((e) => e.m));
 
     // lit shopfront podium on the low and mid-rise blocks
-    if (!v.tower) {
+    if (!v.tower && !v.stairs) {
         const podium = new THREE.BoxGeometry(v.w + 0.6, 4.2, v.d + 0.6);
         podium.translate(0, 2.1, 0);
         const pu = podium.attributes.uv;
@@ -632,6 +631,7 @@ instanced(new THREE.BoxGeometry(1, 1, 1), ledEdge, towerEdges);
 instanced(new THREE.BoxGeometry(1, 1, 1), ledCrown, towerBands);
 instanced(bulbGeo, aviation, towerTops);
 
+if (!winter) {
 // a slender lit monument in the gardens (generic obelisk)
 const obelisks = OFFSETS.map((off) => mat4(4, 0, 150 + off));
 const obeliskGeo = new THREE.CylinderGeometry(0.5, 2.4, 46, 4, 1);
@@ -639,6 +639,7 @@ obeliskGeo.translate(0, 23, 0);
 instanced(obeliskGeo, new THREE.MeshStandardMaterial({ color: 0xe0d8c8, emissive: 0x4a3a24, roughness: 0.5 }), obelisks);
 instanced(bulbGeo, new THREE.MeshBasicMaterial({ color: hdr(0xffffff, 8) }), OFFSETS.map((off) => mat4(4, 46.5, 150 + off, 0.5, 0.5, 0.5)));
 instanced(poolGeo, glowMat(warmPool, 0xffffff, 0.8), OFFSETS.map((off) => mat4(4, 0.2, 150 + off, 14, 1, 14)));
+}
 
 // pier with a small lit pavilion
 OFFSETS.forEach((off) => {
@@ -658,7 +659,7 @@ instanced(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), glowMat(streakTex
 
 // a tall water-jet fountain out at sea
 const fountains = [];
-OFFSETS.forEach((off) => {
+if (!winter) OFFSETS.forEach((off) => {
     const g = new THREE.Group();
     g.position.set(-170, -0.5, -200 + off);
     const jet = new THREE.Mesh(
@@ -685,7 +686,7 @@ OFFSETS.forEach((off) => {
 const boats = [];
 const boatBase = Array.from({ length: 8 }, () => ({ x: sr(-420, -40), z: sr(-480, 480), ry: sr(0, Math.PI), s: sr(0.8, 1.6) }));
 const hullMat = new THREE.MeshStandardMaterial({ color: 0xe8ecf0, roughness: 0.5, emissive: 0x15181d });
-OFFSETS.forEach((off) => boatBase.forEach((b) => {
+if (!winter) OFFSETS.forEach((off) => boatBase.forEach((b) => {
     const g = new THREE.Group();
     g.position.set(b.x, -0.4, b.z + off);
     g.rotation.y = b.ry;
@@ -707,7 +708,7 @@ OFFSETS.forEach((off) => boatBase.forEach((b) => {
 }));
 
 // ---------- occasional fireworks over the sea ----------
-const FW_COLORS = [[0.3, 4, 1.2], [4, 3, 1], [4, 4, 4], [3.5, 0.8, 3], [1, 2.5, 4]];
+const FW_COLORS = winter ? winter.FIREWORKS : [[0.3, 4, 1.2], [4, 3, 1], [4, 4, 4], [3.5, 0.8, 3], [1, 2.5, 4]];
 const fireworks = [];
 let fireworkTimer = 2;
 function launchFirework(origin) {
@@ -758,7 +759,13 @@ function updateFireworks(dt, dronePos) {
     }
 }
 
+const animateWinter = winter?.buildWinter({
+    world, skyGroup, scene, instanced, along, mat4, hdr, sr, OFFSETS, reduceMotion,
+    trees: OFFSETS.flatMap((off) => palmBase.map((p) => ({ ...p, z: p.z + off }))),
+});
+
 function animateWorld(dt, t) {
+    animateWinter?.(t);
     updateTraffic(t);
     updateFireworks(dt, drone.pos);
     aviation.color.copy(Math.sin(t * 3) > 0.2 ? hdr(0xff2030, 6) : hdr(0x400008, 1));
@@ -862,9 +869,10 @@ function buildDrone() {
 
 const droneModel = buildDrone();
 scene.add(droneModel.group);
+if (winter) droneModel.group.add(winter.santaHat());
 
 // ---------- portals ----------
-const RING_COLORS = { normal: 0x7fc8d6, target: 0xf2b36b, gold: 0xe9cf7a, miss: 0xd9606e };
+const RING_COLORS = winter ? winter.RINGS : { normal: 0x7fc8d6, target: 0xf2b36b, gold: 0xe9cf7a, miss: 0xd9606e };
 const ringGeo = new THREE.TorusGeometry(1, 0.045, 18, 120);
 const trimGeo = new THREE.TorusGeometry(1.13, 0.012, 6, 120);
 const markerGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12);
@@ -903,6 +911,7 @@ function makeRing(gold) {
         marker.rotation.z = a + Math.PI / 4;
         spin.add(marker);
     }
+    if (winter) spin.add(...winter.wreath());
     group.add(new THREE.Mesh(discGeo, discMat));
     return { group, spin, mat, discMat, trimMat };
 }

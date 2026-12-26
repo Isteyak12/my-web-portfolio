@@ -1,4 +1,4 @@
-![image](https://github.com/user-attachments/assets/c17e0199-1537-40f5-aea9-9bdc6020191e)
+[![Home page of isteyak.com in its orange Overdrive theme](assets/images/readme-banner.webp)](https://www.isteyak.com)
 
 # Isteyak's Web Portfolio
 

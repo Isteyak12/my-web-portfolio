@@ -459,6 +459,7 @@ html[data-theme="overdrive"] section:hover {
 
 /* contact buttons: black core, orange rim */
 html[data-theme="overdrive"] .btn-linkedin,
+html[data-theme="overdrive"] .btn-blog,
 html[data-theme="overdrive"] .btn-github {
     background: linear-gradient(135deg, #160a03, #0a0502);
     border: 1px solid rgba(255, 122, 26, 0.6);

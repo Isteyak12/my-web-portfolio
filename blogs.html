@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Isteyak</title>
+    <meta name="description" content="Notes on things I build and what I learn from them: robotics simulation, computer vision, GPU programming and open source.">
+    <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
+    <script>
+        try { if (localStorage.getItem('blog-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/blog.css?v=1">
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="/">Isteyak</a>
+            <nav aria-label="Main">
+                <a href="/#projects">Projects</a>
+                <a href="/#research">Research</a>
+                <a href="/blogs" aria-current="page">Blog</a>
+            </nav>
+            <button type="button" class="theme" id="theme" aria-label="Switch between dark and light">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+            <a class="pill" href="/#contact">Get in touch</a>
+        </div>
+    </header>
+
+    <main id="main" aria-busy="true">
+        <p class="wrap status" role="status">Loading…</p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap"><a href="/">&larr; isteyak.com</a></div>
+    </footer>
+
+    <noscript>
+        <p class="wrap status">This page needs JavaScript. You can also <a href="https://mica-typhoon-01f.notion.site/Isteyak-s-Tech-Blog-44279a22443081e28b2af927a431710b">read the blog on Notion</a>.</p>
+    </noscript>
+    <script type="module" src="assets/js/blog.js?v=1"></script>
+</body>
+
+</html>

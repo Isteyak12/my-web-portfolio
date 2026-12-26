@@ -152,6 +152,18 @@ nav.navbar a:hover {
     gap: 6px;
 }
 
+.btn-blog {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    vertical-align: middle;
+    background: linear-gradient(135deg, #f0956b, #b4532a);
+    color: white;
+}
+
 .btn-resume svg {
     flex-shrink: 0;
 }

@@ -1,6 +1,7 @@
 (() => {
     // after `npx wrangler deploy` in geo-api/, paste the printed workers.dev URL here
-    const GEO_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const GEO_API = LOCAL
         ? 'http://127.0.0.1:8789'
         : 'https://portfolio-geo.isteyakislam12.workers.dev';
     const root = document.documentElement;
@@ -11,6 +12,15 @@
         return;
     }
 
+    // near the CUSEC venue the figure above the chatbot holds a conference ticket instead of a cigar
+    const showVenueFigure = () => {
+        const figure = document.getElementById('chill');
+        const img = figure?.querySelector('[data-venue-src]');
+        if (!img) return;
+        img.addEventListener('load', () => figure.classList.add('at-venue'), { once: true });
+        img.src = img.dataset.venueSrc;
+    };
+
     // never keep the tagline hidden for long if the check is slow or fails
     const fallback = setTimeout(reveal, 1500);
     const ctrl = 'AbortController' in window ? new AbortController() : null;
@@ -18,6 +28,8 @@
 
     const params = new URLSearchParams(location.search);
     const test = params.get('gta');
+    // ?edition=cusec previews the ticket figure, but only when running locally
+    if (LOCAL && params.get('edition') === 'cusec') showVenueFigure();
     const query = test === '1' || test === '0' ? `?gta=${test}` : '';
 
     fetch(`${GEO_API}/geo${query}`, ctrl ? { signal: ctrl.signal } : undefined)
@@ -28,6 +40,7 @@
                     el.textContent = el.dataset.gtaTitle;
                 });
             }
+            if (data && data.venue) showVenueFigure();
         })
         .catch(() => {})
         .finally(() => {

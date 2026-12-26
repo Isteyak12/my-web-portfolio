@@ -2359,31 +2359,144 @@ html[data-theme="overdrive"] .research-journal {
     color: #ffb347;
 }
 
-/* ========== CHILL GORILLA (tiny cutout perched just above the chatbot button) ========== */
-.gorilla-char {
+/* ========== CHILL FIGURE (tiny cutout just above the chatbot button) ========== */
+.chill-char {
     position: fixed;
-    bottom: 82px;
-    right: 27px;
-    height: 38px;
+    bottom: 84px;
+    right: 20px;
     z-index: 9;
-    pointer-events: none;
-    animation: gorilla-float 5s ease-in-out infinite;
+    padding: 0;
+    background: none;
+    border: 0;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.gorilla-figure {
+.chill-figure {
     display: block;
-    height: 100%;
+    height: 62px;
     width: auto;
-    filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.5));
+    /* the thin light edge keeps the black jacket visible on the black page */
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.5));
 }
 
-@keyframes gorilla-float {
+.chill-char:hover .chill-figure,
+.chill-char:hover .chill-smoke {
+    animation: chill-float 3s ease-in-out infinite;
+}
+
+.chill-char:focus-visible {
+    outline: 2px solid #5db3ff;
+    outline-offset: 4px;
+    border-radius: 10px;
+}
+
+@keyframes chill-float {
     0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(1deg); }
+    50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+/* starts at the lit end of the cigar */
+.chill-smoke {
+    position: absolute;
+    left: 92%;
+    top: 57%;
+    pointer-events: none;
+}
+
+.chill-char.at-venue .chill-smoke {
+    display: none;
+}
+
+.chill-smoke i {
+    position: absolute;
+    left: -5px;
+    top: -9px;
+    width: 9px;
+    height: 9px;
+    background: radial-gradient(circle, rgba(225, 232, 240, 0.6), rgba(225, 232, 240, 0) 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: chill-smoke 3.6s ease-out infinite;
+}
+
+.chill-smoke i:nth-child(2) { animation-delay: -0.36s; }
+.chill-smoke i:nth-child(3) { animation-delay: -0.72s; }
+.chill-smoke i:nth-child(4) { animation-delay: -1.08s; }
+.chill-smoke i:nth-child(5) { animation-delay: -1.44s; }
+.chill-smoke i:nth-child(6) { animation-delay: -1.80s; }
+.chill-smoke i:nth-child(7) { animation-delay: -2.16s; }
+.chill-smoke i:nth-child(8) { animation-delay: -2.52s; }
+.chill-smoke i:nth-child(9) { animation-delay: -2.88s; }
+.chill-smoke i:nth-child(10) { animation-delay: -3.24s; }
+
+@keyframes chill-smoke {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+    15% { opacity: 0.9; }
+    40% { transform: translate(3px, -14px) scale(1.3); }
+    70% { opacity: 0.45; transform: translate(-3px, -28px) scale(2.1); }
+    100% { opacity: 0; transform: translate(2px, -42px) scale(3); }
+}
+
+/* little cloud: the puffs on top are shadows of one circle, the trail is two dots */
+.chill-bubble {
+    position: absolute;
+    right: 4px;
+    bottom: calc(100% + 20px);
+    padding: 7px 16px 8px;
+    font: 700 13px/1.2 var(--font-body);
+    white-space: nowrap;
+    color: #17324d;
+    background: #f4f8fc;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.chill-bubble::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: -9px;
+    z-index: -1;
+    width: 24px;
+    height: 24px;
+    background: #f4f8fc;
+    border-radius: 50%;
+    box-shadow: 19px -5px 0 3px #f4f8fc, 38px 1px 0 -1px #f4f8fc;
+}
+
+.chill-bubble::after {
+    content: '';
+    position: absolute;
+    right: 34px;
+    top: calc(100% + 3px);
+    width: 8px;
+    height: 8px;
+    background: #f4f8fc;
+    border-radius: 50%;
+    box-shadow: -5px 9px 0 -2px #f4f8fc;
+}
+
+.chill-bubble.show {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .chill-figure {
+        height: 50px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .gorilla-char {
+    .chill-char:hover .chill-figure,
+    .chill-char:hover .chill-smoke {
         animation: none;
+    }
+
+    .chill-smoke {
+        display: none;
     }
 }

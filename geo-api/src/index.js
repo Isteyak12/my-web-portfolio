@@ -64,8 +64,10 @@ export default {
         // ?gta=1 / ?gta=0 lets you preview both titles, but only when running locally
         const forced = env.DEV_MODE === '1' && url.searchParams.get('gta');
         const gta = forced ? forced === '1' : within(GTA, request.cf);
-        const cusec = Date.now() < EDITION_ENDS
-            && (within(VENUE, request.cf) || listed(request.headers.get('CF-Connecting-IP'), env));
-        return new Response(JSON.stringify({ gta, cusec }), { status: 200, headers });
+        // venue: really around the conference. cusec: that, or one of the extra connections.
+        const running = Date.now() < EDITION_ENDS;
+        const venue = running && within(VENUE, request.cf);
+        const cusec = venue || (running && listed(request.headers.get('CF-Connecting-IP'), env));
+        return new Response(JSON.stringify({ gta, venue, cusec }), { status: 200, headers });
     },
 };

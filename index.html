@@ -11,7 +11,7 @@
     <script>
         try { if (localStorage.getItem('portfolio-theme') === 'overdrive') document.documentElement.setAttribute('data-theme', 'overdrive'); } catch (e) {}
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2">
     <script>document.documentElement.classList.add('geo-pending');</script>
     <link rel="stylesheet" href="assets/css/overdrive.css">
     <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
@@ -251,6 +251,32 @@
         <section id="projects" class="projects-section">
             <h2>Featured Projects</h2>
             <div class="projects-grid">
+
+                <div id="proj-agentic-telecom" class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Agentic Telecom</h3>
+                        <span class="project-date">December 2026</span>
+                    </div>
+                    <p class="project-description">
+                        Built an <strong>on-call AI analyst</strong> for a mobile carrier's support team. When support contacts spike or drop, it queries the data, tells a broken app release apart from a network fault or a billing mistake, and proposes <strong>one action for a human to approve</strong>. In a <strong>30-case evaluation</strong>, including 6 cases on real FCC complaint data, it passed <strong>25 of 30</strong>, against 11 of 30 for a simple dashboard rule. A case passes only if the diagnosis, the action, and the evidence it checked are all right.
+                    </p>
+                    <div class="project-tech-stack">
+                        <span class="tech-tag">Cohere Command A Plus</span>
+                        <span class="tech-tag">LangGraph</span>
+                        <span class="tech-tag">RAG</span>
+                        <span class="tech-tag">Qdrant</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">AWS</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Isteyak12/agentic-telecom" target="_blank" rel="noopener" class="project-link">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="" class="project-link-icon">
+                            View Repository
+                        </a>
+                        <a href="https://d3neevnvaqv0kr.cloudfront.net" target="_blank" rel="noopener" class="project-link">Live demo &rarr;</a>
+                    </div>
+                </div>
 
                 <div id="proj-isaac-sim" class="project-card">
                     <div class="project-header">
@@ -776,10 +802,12 @@
         -->
     </div>
 
-    <!-- Chill gorilla perched just above the chatbot button -->
-    <div class="gorilla-char" aria-hidden="true">
-        <img src="assets/images/chill-gorilla.webp?v=2" alt="" class="gorilla-figure" width="186" height="150">
-    </div>
+    <!-- Chill figure just above the chatbot button. geo-title.js swaps in the ticket version near the CUSEC venue -->
+    <button type="button" class="chill-char" id="chill" aria-label="Cartoon Isteyak, just chilling">
+        <span class="chill-bubble" id="chill-bubble" role="status"></span>
+        <span class="chill-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <img src="assets/images/chill-cigar.webp" data-venue-src="assets/images/chill-cusec.webp" alt="" class="chill-figure" width="210" height="216">
+    </button>
 
     <!-- Tiny cat at the bottom -->
     <div class="cat-container" id="cat">
@@ -831,7 +859,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js?v=2"></script>
     <script src="assets/js/theme-switch.js"></script>
     <script src="assets/js/bio-toggle.js"></script>
     <script src="assets/js/scroll-cue.js"></script>
@@ -840,7 +868,7 @@
     <script src="assets/js/stick-arena.js"></script>
     <!-- <script src="assets/js/sky-hopper.js"></script> -->
     <script type="module" src="assets/js/model.js"></script>
-    <script src="assets/js/geo-title.js?v=2"></script>
+    <script src="assets/js/geo-title.js?v=3"></script>
     <script src="assets/js/binary-field.js?v=1"></script>
     <script src="assets/js/badge-links.js?v=1"></script>
     <script src="assets/js/repo-thumbs.js?v=1"></script>

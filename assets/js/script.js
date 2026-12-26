@@ -22,6 +22,21 @@ document.querySelectorAll('.navbar a').forEach(link => {
     });
 })();
 
+// The chill figure says so when tapped
+(function () {
+    const figure = document.getElementById('chill');
+    const bubble = document.getElementById('chill-bubble');
+    if (!figure || !bubble) return;
+    let hideTimeout;
+
+    figure.addEventListener('click', () => {
+        clearTimeout(hideTimeout);
+        bubble.textContent = 'just chill';
+        bubble.classList.add('show');
+        hideTimeout = setTimeout(() => bubble.classList.remove('show'), 1800);
+    });
+})();
+
 // ========== CHATBOT ==========
 (function () {
     // Update after deploying the Cloudflare Worker (see worker/README.md).

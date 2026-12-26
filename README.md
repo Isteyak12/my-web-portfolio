@@ -1,129 +1,94 @@
 ![image](https://github.com/user-attachments/assets/c17e0199-1537-40f5-aea9-9bdc6020191e)
 
----
-
 # Isteyak's Web Portfolio
 
-Welcome to my web portfolio! This project showcases my skills, projects, and professional experiences. It’s a single-page application with a dynamic and interactive design.
+My personal site: projects, research, experience, a blog, and a few browser games.
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Features](#features)
-3. [Technologies Used](#technologies-used)
-4. [Setup and Installation](#setup-and-installation)
-5. [Usage](#usage)
-6. [Project Structure](#project-structure)
-7. [Sections](#sections)
-8. [Customization](#customization)
-9. [Contributing](#contributing)
-10. [License](#license)
-11. [Contact](#contact)
+**Live site: [www.isteyak.com](https://www.isteyak.com)**
 
-## Introduction
-This web portfolio is designed to present my professional profile, including my skills, education, experience, and projects. It is intended for potential employers, collaborators, or anyone interested in learning more about my work.
+It is plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages. Four small Cloudflare Workers handle the parts a static site can't do.
 
-## Features
-- **Particles Background**: Animated particles background using Particles.js.
-- **Responsive Design**: Fully responsive design, works on all devices.
-- **Interactive Navigation**: Floating, scrollable navigation bar.
-- **Animated Typing Text**: Typing animation effect for dynamic text display.
-- **3D Model Viewer**: Embedded 3D model viewer using Three.js.
-- **Styled Sections**: Modern and clean design with sections for skills, education, experience, and projects.
+## Pages
 
-## Technologies Used
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Three.js**: For 3D model rendering.
-- **Particles.js**: For the animated background.
-- **FontAwesome**: For icons.
-- **Google Fonts**: For custom fonts.
+| Page | What it is |
+| --- | --- |
+| [Home](https://www.isteyak.com) | Experience, research, projects, skills and contact, plus an AI chatbot and two colour themes |
+| [Blog](https://www.isteyak.com/blogs) | Posts written in Notion and shown in the site's own design |
+| [Portal Flight](https://www.isteyak.com/drone) | A 3D drone game you can steer with the keyboard, the mouse or your head |
+| [Pixel Café](https://www.isteyak.com/cafe) | A small 3D café with an arcade game inside |
+| [Bat Solves Code](https://www.isteyak.com/bat) | A bat works through a coding problem while you watch its brain activity |
 
-## Setup and Installation
-To set up this project locally, follow these steps:
+## Highlights
 
-1. **Clone the repository:**
-    ```sh
-    git clone https://github.com/isteyak12/web-portfolio.git
-    ```
-2. **Navigate to the project directory:**
-    ```sh
-    cd web-portfolio
-    ```
-3. **Open `index.html` in your preferred browser.**
+- **Head-tracking controls.** Portal Flight reads your head position from the webcam with MediaPipe Face Landmarker, running in a Web Worker so the game stays smooth. Dark frames are cleaned up and brightened first, so it also works in dim rooms. The video is processed on your device and is never recorded or uploaded.
+- **Daily leaderboard.** The top 10 scores of the day are kept and then erased at midnight, Toronto time.
+- **AI chatbot.** It answers questions using only the text on the site. If the AI can't be reached, it falls back to built-in answers.
+- **Notion-powered blog.** New posts and edits in Notion show up on the site within a couple of minutes, with no deploy.
+- **Location touches.** A few details change with the visitor's approximate location, such as a winter edition of Portal Flight near the CUSEC 2027 venue. The browser never asks for location permission, and the location is not stored.
 
-Alternatively, you can use a local server to view the project:
+## Built with
 
-### Using Python's HTTP Server:
+- **Front end:** HTML, CSS, JavaScript, [Three.js](https://threejs.org), [particles.js](https://vincentgarreau.com/particles.js/), [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker)
+- **Back end:** [Cloudflare Workers](https://workers.cloudflare.com), Workers AI, Durable Objects
+- **Hosting:** GitHub Pages
+
+## Run it locally
+
+You need Python, or any other static file server.
+
 ```sh
+git clone https://github.com/Isteyak12/my-web-portfolio.git
+cd my-web-portfolio
 python -m http.server 8000
 ```
-Open your browser and go to `http://localhost:8000`.
 
-### Using Live Server in Visual Studio Code:
-1. Install the Live Server extension.
-2. Right-click `index.html` and select "Open with Live Server".
+Then open <http://localhost:8000>. GitHub Pages serves clean addresses such as `/blogs`, but Python's server needs the full file name, for example <http://localhost:8000/blogs.html>.
 
-## Usage
-Once the project is set up, you can explore different sections:
+### Workers (optional)
 
-- **Home**: Introduction and contact information.
-- **Skills**: Lists of my programming languages, frameworks, and tools.
-- **Education**: My academic background.
-- **Professional Experience**: My work history and roles.
-- **Projects**: Detailed descriptions of my projects.
-- **Leadership Experience**: My leadership roles and responsibilities.
-- **Card Section**: Interactive cards with Python logos and typing animation.
-- **3D Model Viewer**: Section to view embedded 3D models.
+On localhost the site talks to local copies of the Workers. Without them the pages still open, but the blog posts, the leaderboard and the chatbot's AI answers won't load.
 
-## Project Structure
-```plaintext
-web-portfolio/
-├── index.html
-├── styles.css
-├── script.js
-├── profile.jpg
-├── model.fbx (example model file)
-├── js/
-│   ├── three.min.js
-│   └── FBXLoader.js
-└── README.md
+| Folder | What it does | Local port |
+| --- | --- | --- |
+| [`worker/`](worker/README.md) | Chatbot answers, using Workers AI | 8787 |
+| `geo-api/` | Turns the visitor's approximate location into yes/no answers | 8789 |
+| `leaderboard-api/` | Daily scores for Portal Flight | 8790 |
+| `blog-api/` | Reads the public Notion blog and returns it as JSON | 8791 |
+
+To start one, use its folder and port from the table. You need [Node.js](https://nodejs.org):
+
+```sh
+cd blog-api
+npx wrangler dev --port 8791
 ```
 
-## Sections
-- **Introduction**: Brief introduction with a profile picture.
-- **Skills**: Highlighting programming languages, frameworks, and tools.
-- **Education**: Academic qualifications.
-- **Professional Experience**: Work history and roles.
-- **Projects**: Showcasing significant projects.
-- **Leadership Experience**: Leadership roles and achievements.
-- **Card Section**: Interactive and animated cards.
-- **3D Model Viewer**: Embedding and displaying 3D models.
+`npx wrangler deploy` in the same folder publishes it to your own Cloudflare account. If you do that, change the `workers.dev` addresses in `assets/js/` and the allowed origins and Notion page in the Workers to your own.
 
-## Customization
-You can customize the content and styling as needed:
-- **Content**: Update the text and images in `index.html`.
-- **Styles**: Modify `styles.css` for styling changes.
-- **Scripts**: Adjust or add new functionality in `script.js`.
+## Project structure
 
-## Contributing
-Contributions are welcome! If you have suggestions or improvements, feel free to fork the repository and submit a pull request.
-
-1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the Branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
+```plaintext
+my-web-portfolio/
+├── index.html          home page
+├── blogs.html          blog
+├── drone.html          Portal Flight
+├── cafe.html           Pixel Café
+├── bat.html            Bat Solves Code
+├── assets/
+│   ├── css/            one stylesheet per page, plus the Overdrive theme
+│   ├── js/             page scripts and games
+│   └── images/
+├── worker/             chatbot Worker
+├── geo-api/            location Worker
+├── leaderboard-api/    leaderboard Worker
+└── blog-api/           blog Worker
+```
 
 ## License
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+The code is licensed under the [MIT License](LICENSE). My photos, resume and written content, and any third-party assets such as the 3D models, are not covered by it.
 
 ## Contact
-For any inquiries or questions, feel free to contact me:
-- **Email**: [isteyak@uwindsor.ca](mailto:isteyak@uwindsor.ca)
-- **LinkedIn**: [linkedin.com/isteyak-409578230](https://linkedin.com/isteyak-409578230)
-- **GitHub**: [github.com/isteyak12](https://github.com/isteyak12)
 
----
-
-This structure ensures your README is comprehensive and easy to navigate, providing all necessary information about your web portfolio project.
+- **Website:** [www.isteyak.com](https://www.isteyak.com/#contact)
+- **LinkedIn:** [linkedin.com/in/isteyak](https://www.linkedin.com/in/isteyak/)
+- **GitHub:** [github.com/Isteyak12](https://github.com/Isteyak12)

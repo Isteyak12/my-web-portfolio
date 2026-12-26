@@ -5,7 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { createHeadControl } from './head-control.js?v=1';
+import { createHeadControl } from './head-control.js?v=2';
 import { createLeaderboard } from './leaderboard.js?v=1';
 import { CUSEC } from './edition.js?v=1';
 
@@ -1168,7 +1168,10 @@ const head = createHeadControl({
     video: $('head-video'),
     overlay: $('head-overlay'),
     stats: $('head-stats'),
-    onLost: (lost) => { $('head-lost').hidden = !lost; },
+    onLost: (lost) => {
+        $('head-lost').textContent = `${head.dark ? 'Too dark to see your face. Try a light in front of you.' : 'Can\'t see your face.'} Keys still work.`;
+        $('head-lost').hidden = !lost;
+    },
     onFail: (message) => {
         setControl('keys');
         headStatus.textContent = `${message} Using keys and mouse instead.`;

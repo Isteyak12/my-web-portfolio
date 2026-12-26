@@ -58,7 +58,7 @@ function cameraError(err) {
 export function createHeadControl({ video, overlay, stats, onLost, onFail }) {
     const g = overlay.getContext('2d');
     const filters = { x: new OneEuro(1.6, 3), y: new OneEuro(1.6, 3) };
-    const head = { x: 0, y: 0, ready: false, tracking: false, sensitivity: 1 };
+    const head = { x: 0, y: 0, ready: false, tracking: false, dark: false, sensitivity: 1 };
     let session = 0;
     let stream = null;
     let worker = null;
@@ -91,7 +91,8 @@ export function createHeadControl({ video, overlay, stats, onLost, onFail }) {
         g.fill();
     }
 
-    function onPose({ time, pose, points, ms }) {
+    function onPose({ time, pose, points, dark, ms }) {
+        head.dark = dark;
         const now = performance.now();
         if (lastResult) fps += (1000 / Math.max(1, now - lastResult) - fps) * 0.1;
         lastResult = now;
@@ -107,7 +108,7 @@ export function createHeadControl({ video, overlay, stats, onLost, onFail }) {
             setTracking(false);
         }
         draw(points);
-        stats.textContent = pose ? `${Math.round(fps)} fps · ${Math.round(ms)} ms` : 'no face';
+        stats.textContent = (dark ? 'low light · ' : '') + (pose ? `${Math.round(fps)} fps · ${Math.round(ms)} ms` : 'no face');
     }
 
     // Only one frame is ever in flight: if the model is busy the frame is skipped, so lag can't build up.
@@ -145,7 +146,7 @@ export function createHeadControl({ video, overlay, stats, onLost, onFail }) {
         busy = false;
         lastResult = 0;
         fps = 0;
-        Object.assign(head, { x: 0, y: 0, ready: false, tracking: false });
+        Object.assign(head, { x: 0, y: 0, ready: false, tracking: false, dark: false });
         filters.x.reset();
         filters.y.reset();
         draw(null);
@@ -180,7 +181,7 @@ export function createHeadControl({ video, overlay, stats, onLost, onFail }) {
             const loaded = await new Promise((resolve, reject) => {
                 const timer = setTimeout(() => reject(new Error('timeout')), LOAD_TIMEOUT);
                 stopWaiting = () => { clearTimeout(timer); resolve(false); };
-                worker = new Worker(new URL('./head-worker.js?v=1', import.meta.url), { type: 'module' });
+                worker = new Worker(new URL('./head-worker.js?v=2', import.meta.url), { type: 'module' });
                 worker.onerror = () => { clearTimeout(timer); reject(new Error('worker')); };
                 worker.onmessage = ({ data }) => {
                     if (id !== session) return;

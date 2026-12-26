@@ -6,11 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Flight</title>
     <meta name="description" content="Fly a 3D quadcopter through glowing portals above a seaside corniche at night. A mini game on Isteyak's portfolio.">
+    <!-- already a dark page: stops browsers and Dark Reader from recolouring it -->
+    <meta name="color-scheme" content="dark">
+    <meta name="darkreader-lock">
     <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/drone.css?v=5">
+    <link rel="stylesheet" href="assets/css/drone.css?v=6">
     <script type="importmap">
         {
             "imports": {
@@ -48,7 +51,7 @@
 
     <section class="panel" id="start-panel" aria-labelledby="start-title">
         <div class="panel-info">
-            <p class="kicker" data-cusec="❄ CUSEC Edition">Night flight trial</p>
+            <p class="kicker">Night flight trial</p>
             <h1 id="start-title">Portal Flight</h1>
             <p class="lede" data-cusec="Thread a quadcopter through glowing wreaths over a snowy Montréal riverfront at Christmas. Miss three and the run is over.">Thread a quadcopter through glowing portals along a seaside corniche at night. Miss three and the run is over.</p>
             <ul class="controls">
@@ -90,7 +93,7 @@
 
     <section class="panel" id="over-panel" aria-labelledby="over-title" hidden>
         <div class="panel-info">
-            <p class="kicker" data-cusec="❄ CUSEC Edition">Flight ended</p>
+            <p class="kicker">Flight ended</p>
             <h1 id="over-title">Signal lost</h1>
             <p class="final">Score <span id="final-score">0</span></p>
             <p class="best" id="over-best"></p>
@@ -156,7 +159,7 @@
     <script src="assets/js/music-player.js?v=2"></script>
     <!-- starts the location check while the 3D library is still downloading -->
     <script type="module" src="assets/js/edition.js?v=1"></script>
-    <script type="module" src="assets/js/drone3d.js?v=19"></script>
+    <script type="module" src="assets/js/drone3d.js?v=20"></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2f9db2d2735f4aea80cba66786c808f4"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 

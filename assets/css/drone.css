@@ -75,6 +75,10 @@ body {
 }
 
 .edition-tag {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
     padding: 9px 18px;
     font: 700 17px/1 var(--font-display);
     color: #0d1a33;
@@ -272,20 +276,6 @@ body.hit::after {
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--amber);
-}
-
-.cusec .kicker {
-    width: fit-content;
-    margin: 0 auto 14px;
-    padding: 9px 18px;
-    font: 700 clamp(20px, 5vw, 26px)/1 var(--font-display);
-    letter-spacing: 0;
-    text-transform: none;
-    white-space: nowrap;
-    color: #0d1a33;
-    background: linear-gradient(135deg, #ffffff, #bfe0ff);
-    border-radius: 999px;
-    box-shadow: 0 0 28px rgba(191, 224, 255, 0.5);
 }
 
 .panel h1 {
@@ -685,8 +675,22 @@ body.head-mode .for-keys {
     .head-lost {
         top: 136px;
     }
+}
 
-    /* the edition badge wraps the top bar onto a second row */
+/* Too narrow for the edition badge beside the buttons: give it its own row and start the rest below. */
+@media (max-width: 719px) {
+    .cusec .topbar {
+        gap: 6px;
+    }
+
+    .cusec .chip:not(.edition-tag) {
+        padding: 10px 11px;
+    }
+
+    .edition-tag {
+        top: 45px;
+    }
+
     .cusec .hud-score,
     .cusec .hud-shields {
         top: 108px;
@@ -694,6 +698,12 @@ body.head-mode .for-keys {
 
     .cusec .head-lost {
         top: 180px;
+    }
+
+    .cusec .panel {
+        top: 110px;
+        max-height: calc(100% - 122px);
+        transform: translateX(-50%);
     }
 }
 

@@ -1,7 +1,6 @@
 (() => {
     const arcade = document.getElementById('arcade');
     const canvas = document.getElementById('arcade-canvas');
-    const bubble = document.getElementById('bubble');
     const closeBtn = document.getElementById('arcade-close');
     const soundBtn = document.getElementById('arcade-sound');
     if (!arcade || !canvas) return;
@@ -610,7 +609,6 @@
         if (e.target === arcade) close();
     });
     closeBtn.addEventListener('click', close);
-    if (bubble) bubble.addEventListener('click', open);
     const playBtn = document.getElementById('hud-play');
     if (playBtn) playBtn.addEventListener('click', open);
     document.addEventListener('cafe:play', open);

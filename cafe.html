@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Isteyak's Pixel Café</title>
-    <meta name="description" content="A rainy synthwave café in pixelated 3D. Click the thought cloud to play Bonk-a-Hamster.">
+    <meta name="description" content="A rainy synthwave café in pixelated 3D. Play Bonk-a-Hamster, or click the thought cloud to walk around a tiny campus.">
     <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
         <span class="hud-sign">ISTEYAK'S CAFÉ</span>
     </header>
 
-    <button type="button" id="bubble" class="bubble" aria-label="Click me: play Bonk-a-Hamster">
+    <a href="campus.html" id="bubble" class="bubble" aria-label="Click me: walk around a tiny campus">
         <span class="bubble-float">
             <svg class="bubble-cloud" viewBox="0 0 200 110" aria-hidden="true">
                 <path d="M38 88 C14 88 8 66 24 58 C14 42 30 24 50 32 C56 12 84 8 96 24 C108 6 142 8 148 30 C170 22 192 40 180 60 C196 72 184 94 162 90 C152 104 126 104 116 94 C104 106 74 106 64 94 C56 100 42 98 38 88 Z"/>
@@ -42,9 +42,9 @@
             <span class="bubble-dot bubble-dot-1"></span>
             <span class="bubble-dot bubble-dot-2"></span>
         </span>
-    </button>
+    </a>
 
-    <p class="hint">rainy night in neo-tokyo &middot; arcade game up top, or tap the cloud</p>
+    <p class="hint">rainy night in neo-tokyo &middot; arcade game up top, or tap the cloud for a campus walk</p>
 
     <div class="arcade" id="arcade" role="dialog" aria-modal="true" aria-labelledby="arcade-title" hidden>
         <div class="arcade-cabinet">
@@ -90,7 +90,7 @@
         </div>
     </noscript>
 
-    <script src="assets/js/hamster-game.js?v=3"></script>
+    <script src="assets/js/hamster-game.js?v=4"></script>
     <!-- <script src="assets/js/drone-game.js?v=2"></script> -->
     <script type="module" src="assets/js/cafe.js?v=3"></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2f9db2d2735f4aea80cba66786c808f4"}'></script><!-- End Cloudflare Web Analytics -->

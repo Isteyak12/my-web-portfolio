@@ -1,0 +1,156 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font: 600 15px/1.4 'Space Grotesk', system-ui, sans-serif;
+    color: #23303a;
+    background: #d2e4ea;
+}
+
+#scene {
+    position: fixed;
+    inset: 0;
+    cursor: grab;
+    touch-action: none;
+}
+
+#scene:active {
+    cursor: grabbing;
+}
+
+#scene canvas {
+    display: block;
+}
+
+.chips {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.chips a,
+.hint {
+    padding: 9px 16px;
+    color: inherit;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
+}
+
+.chips a:hover {
+    background: #fff;
+}
+
+.chips a:focus-visible {
+    outline: 3px solid #1f5f9e;
+    outline-offset: 2px;
+}
+
+.hint {
+    position: fixed;
+    bottom: 52px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 64px);
+    margin: 0;
+    text-align: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.note {
+    position: fixed;
+    right: 12px;
+    bottom: 10px;
+    max-width: calc(100% - 48px);
+    margin: 0;
+    padding: 3px 10px;
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.hint.gone {
+    opacity: 0;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 14px;
+    margin-right: 3px;
+    padding: 2px 6px;
+    font: inherit;
+    font-size: 13px;
+    text-align: center;
+    color: #fff;
+    background: #23303a;
+    border-radius: 6px;
+}
+
+.for-touch {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .for-keys {
+        display: none;
+    }
+
+    .for-touch {
+        display: inline;
+    }
+}
+
+.huss {
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 5px 12px;
+    white-space: nowrap;
+    background: #fff;
+    border-radius: 14px 14px 14px 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.huss.show {
+    opacity: 1;
+}
+
+.stick {
+    position: fixed;
+    width: 110px;
+    height: 110px;
+    margin: -55px 0 0 -55px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.stick[hidden] {
+    display: none;
+}
+
+.stick i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.fallback {
+    position: fixed;
+    inset: 40% 20px auto;
+    text-align: center;
+}

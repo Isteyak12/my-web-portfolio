@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Walk | Isteyak</title>
+    <meta name="description" content="Walk a blocky little character around a miniature University of Windsor campus.">
+    <meta name="color-scheme" content="light">
+    <meta name="darkreader-lock">
+    <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/campus.css?v=2">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="scene" role="img" aria-label="A miniature 3D university campus with a small blocky character you can walk around"></div>
+    <nav class="chips">
+        <a href="cafe.html">&larr; café</a>
+        <a href="/">portfolio</a>
+    </nav>
+    <p class="hint" id="hint">
+        <span class="for-keys"><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> walk &nbsp; <kbd>Shift</kbd> run &nbsp; drag to look around &nbsp; scroll to zoom</span>
+        <span class="for-touch">Left side: drag to walk. Right side: drag to look around.</span>
+    </p>
+    <p class="note">Unofficial. Not affiliated with the University of Windsor</p>
+    <div class="huss" id="huss" aria-hidden="true"></div>
+    <div class="stick" id="stick" hidden><i></i></div>
+    <p class="fallback" id="fallback" hidden>Your browser couldn't start 3D graphics, so the campus can't load.</p>
+    <script type="module" src="assets/js/campus.js?v=2"></script>
+</body>
+
+</html>

@@ -4,7 +4,6 @@
  "Projects": "প্রকল্প",
  "Skills": "দক্ষতা",
  "Education": "শিক্ষা",
- "Additional Projects": "আরও প্রকল্প",
  "Leadership Experience": "নেতৃত্বের অভিজ্ঞতা",
  "Blog": "ব্লগ",
  "Contact": "যোগাযোগ",
@@ -72,11 +71,6 @@
  "University of Windsor": "উইন্ডসর বিশ্ববিদ্যালয়",
  "Transferred Credits from <strong>Independent University, Bangladesh</strong> (January 2021 – August 2022)": "<strong>ইন্ডিপেনডেন্ট ইউনিভার্সিটি, বাংলাদেশ</strong> থেকে স্থানান্তরিত ক্রেডিট (জানুয়ারি 2021 – আগস্ট 2022)",
  "Earned <strong>Dean's Awards</strong> for Fall 2021 and Winter 2022": "ফল 2021 ও উইন্টার 2022-এ <strong>ডিনস অ্যাওয়ার্ড</strong> অর্জন",
- "Docker Containerization &amp; CI/CD": "Docker কনটেইনার ও CI/CD",
- "Orchestrated <strong>Docker containers for Python web applications</strong>, ensuring seamless deployment across environments. Implemented robust <strong>CI/CD workflow using GitHub Actions</strong>, automating build and deployment processes for web apps and data structure implementations.": "<strong>Python ওয়েব অ্যাপের জন্য Docker কনটেইনার</strong> পরিচালনা, যাতে সব পরিবেশে সহজে চালু করা যায়। <strong>GitHub Actions দিয়ে নির্ভরযোগ্য CI/CD প্রক্রিয়া</strong> তৈরি, যা ওয়েব অ্যাপ ও ডেটা স্ট্রাকচারের কাজ স্বয়ংক্রিয়ভাবে বিল্ড ও প্রকাশ করে।",
- "NASA Space Apps Hackathon": "NASA Space Apps হ্যাকাথন",
- "Windsor Edition | September 2023": "উইন্ডসর আসর | September 2023",
- "Cleaned and converted database to <strong>JSON format using Streamlit</strong>. Implemented user-friendly search functionality for data retrieval and automated machine-independent digital resume web page portfolio.": "ডেটাবেস পরিষ্কার করে <strong>Streamlit দিয়ে JSON ফরম্যাটে</strong> রূপান্তর। তথ্য খোঁজার সহজ সুবিধা এবং যেকোনো যন্ত্রে চলে এমন ডিজিটাল জীবনবৃত্তান্তের ওয়েবপেজ স্বয়ংক্রিয়ভাবে তৈরির ব্যবস্থা।",
  "Leadership &amp; Community Impact": "নেতৃত্ব ও সামাজিক অবদান",
  "ACM Club Event Assistant": "ACM ক্লাব ইভেন্ট সহকারী",
  "🏛 Independent University, Bangladesh": "🏛 ইন্ডিপেনডেন্ট ইউনিভার্সিটি, বাংলাদেশ",
@@ -123,5 +117,9 @@
  "Something went wrong sending that. Please try the Email me link instead.": "পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে \"ইমেইল করুন\" লিংকটি ব্যবহার করুন।",
  "Ask me anything...": "যা খুশি জিজ্ঞাসা করুন...",
  "Chat with me!": "আমার সঙ্গে কথা বলুন!",
- "just chill": "একদম রিল্যাক্স"
+ "just chill": "একদম রিল্যাক্স",
+ "Playground": "খেলাঘর",
+ "Pixel café": "পিক্সেল ক্যাফে",
+ "3D drone": "৩ডি ড্রোন",
+ "walk around campus →": "ক্যাম্পাসে ঘুরে আসুন →"
 }

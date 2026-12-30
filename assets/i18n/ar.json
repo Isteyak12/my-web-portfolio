@@ -4,7 +4,6 @@
  "Projects": "المشاريع",
  "Skills": "المهارات",
  "Education": "التعليم",
- "Additional Projects": "مشاريع إضافية",
  "Leadership Experience": "الخبرة القيادية",
  "Blog": "المدونة",
  "Contact": "تواصل",
@@ -72,11 +71,6 @@
  "University of Windsor": "جامعة وندسور",
  "Transferred Credits from <strong>Independent University, Bangladesh</strong> (January 2021 – August 2022)": "ساعات معتمدة محوّلة من <strong>Independent University, Bangladesh</strong> (يناير 2021 – أغسطس 2022)",
  "Earned <strong>Dean's Awards</strong> for Fall 2021 and Winter 2022": "الحصول على <strong>جوائز العميد</strong> لخريف 2021 وشتاء 2022",
- "Docker Containerization &amp; CI/CD": "حاويات Docker وCI/CD",
- "Orchestrated <strong>Docker containers for Python web applications</strong>, ensuring seamless deployment across environments. Implemented robust <strong>CI/CD workflow using GitHub Actions</strong>, automating build and deployment processes for web apps and data structure implementations.": "إدارة <strong>حاويات Docker لتطبيقات ويب بلغة Python</strong> مع نشر سلس في مختلف البيئات. تنفيذ <strong>مسار CI/CD متين باستخدام GitHub Actions</strong> يؤتمت بناء تطبيقات الويب وتطبيقات هياكل البيانات ونشرها.",
- "NASA Space Apps Hackathon": "هاكاثون NASA Space Apps",
- "Windsor Edition | September 2023": "نسخة وندسور | September 2023",
- "Cleaned and converted database to <strong>JSON format using Streamlit</strong>. Implemented user-friendly search functionality for data retrieval and automated machine-independent digital resume web page portfolio.": "تنظيف قاعدة البيانات وتحويلها إلى <strong>صيغة JSON باستخدام Streamlit</strong>. إضافة بحث سهل الاستخدام لاسترجاع البيانات، وأتمتة صفحة ويب تعمل كسيرة ذاتية رقمية على أي جهاز.",
  "Leadership &amp; Community Impact": "القيادة وخدمة المجتمع",
  "ACM Club Event Assistant": "المساعدة في تنظيم فعاليات نادي ACM",
  "Spearheaded event operations for the university's premier computer science organization, orchestrating <strong>10+ high-impact technology events annually</strong> that consistently achieved <strong>70%+ student participation</strong>. Directed cross-functional teams across venue logistics, technical setup, and community outreach—building a thriving tech ecosystem that connected hundreds of students with cutting-edge CS concepts and industry trends.": "قيادة تنظيم فعاليات أبرز جمعية لعلوم الحاسوب في الجامعة، بمعدل <strong>أكثر من 10 فعاليات تقنية مؤثرة سنوياً</strong> وبمشاركة <strong>تجاوزت 70% من الطلبة</strong> باستمرار. إدارة فرق متعددة للمكان والتجهيز التقني والتواصل المجتمعي، وبناء مجتمع تقني نشط ربط مئات الطلبة بأحدث المفاهيم واتجاهات القطاع.",
@@ -121,5 +115,9 @@
  "Something went wrong sending that. Please try the Email me link instead.": "حدث خطأ أثناء الإرسال. يرجى استخدام رابط «راسلني».",
  "Ask me anything...": "اسألني أي شيء...",
  "Chat with me!": "تحدث معي!",
- "just chill": "استرخِ"
+ "just chill": "استرخِ",
+ "Playground": "ساحة اللعب",
+ "Pixel café": "مقهى البكسل",
+ "3D drone": "طائرة ثلاثية الأبعاد",
+ "walk around campus →": "تجوّل في الحرم الجامعي ←"
 }

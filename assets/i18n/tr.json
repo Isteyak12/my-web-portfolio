@@ -4,7 +4,6 @@
  "Projects": "Projeler",
  "Skills": "Beceriler",
  "Education": "Eğitim",
- "Additional Projects": "Diğer Projeler",
  "Leadership Experience": "Liderlik Deneyimi",
  "Blog": "Blog",
  "Contact": "İletişim",
@@ -72,11 +71,6 @@
  "University of Windsor": "Windsor Üniversitesi",
  "Transferred Credits from <strong>Independent University, Bangladesh</strong> (January 2021 – August 2022)": "<strong>Independent University, Bangladesh</strong>’ten aktarılan krediler (Ocak 2021 – Ağustos 2022)",
  "Earned <strong>Dean's Awards</strong> for Fall 2021 and Winter 2022": "2021 Güz ve 2022 Kış dönemlerinde <strong>Dekanlık Ödülleri</strong>",
- "Docker Containerization &amp; CI/CD": "Docker Konteynerleri ve CI/CD",
- "Orchestrated <strong>Docker containers for Python web applications</strong>, ensuring seamless deployment across environments. Implemented robust <strong>CI/CD workflow using GitHub Actions</strong>, automating build and deployment processes for web apps and data structure implementations.": "<strong>Python web uygulamaları için Docker konteynerleri</strong> yönetildi ve tüm ortamlarda sorunsuz dağıtım sağlandı. Web uygulamaları ve veri yapısı uygulamalarının derleme ve dağıtımını otomatikleştiren sağlam bir <strong>GitHub Actions CI/CD akışı</strong> kuruldu.",
- "NASA Space Apps Hackathon": "NASA Space Apps Hackathonu",
- "Windsor Edition | September 2023": "Windsor Etkinliği | September 2023",
- "Cleaned and converted database to <strong>JSON format using Streamlit</strong>. Implemented user-friendly search functionality for data retrieval and automated machine-independent digital resume web page portfolio.": "Veritabanı temizlendi ve <strong>Streamlit ile JSON biçimine</strong> dönüştürüldü. Veriye ulaşmak için kullanımı kolay bir arama eklendi ve makineden bağımsız çalışan dijital özgeçmiş sayfası otomatikleştirildi.",
  "Leadership &amp; Community Impact": "Liderlik ve Topluluğa Katkı",
  "ACM Club Event Assistant": "ACM Kulübü Etkinlik Asistanı",
  "Spearheaded event operations for the university's premier computer science organization, orchestrating <strong>10+ high-impact technology events annually</strong> that consistently achieved <strong>70%+ student participation</strong>. Directed cross-functional teams across venue logistics, technical setup, and community outreach—building a thriving tech ecosystem that connected hundreds of students with cutting-edge CS concepts and industry trends.": "Üniversitenin önde gelen bilgisayar bilimleri topluluğunun etkinlikleri yönetildi; <strong>yılda 10’dan fazla etkili teknoloji etkinliği</strong> düzenlendi ve düzenli olarak <strong>%70’in üzerinde öğrenci katılımı</strong> sağlandı. Mekân, teknik kurulum ve tanıtım ekipleri yönlendirildi; yüzlerce öğrenciyi güncel konular ve sektör eğilimleriyle buluşturan canlı bir teknoloji topluluğu oluşturuldu.",
@@ -121,5 +115,9 @@
  "Something went wrong sending that. Please try the Email me link instead.": "Gönderirken bir sorun oluştu. Lütfen “E-posta gönder” bağlantısını deneyin.",
  "Ask me anything...": "Bana bir şey sorun...",
  "Chat with me!": "Benimle sohbet edin!",
- "just chill": "keyfine bak"
+ "just chill": "keyfine bak",
+ "Playground": "Oyun Alanı",
+ "Pixel café": "Piksel kafe",
+ "3D drone": "3B dron",
+ "walk around campus →": "kampüste dolaş →"
 }

@@ -140,7 +140,7 @@
         wanted = code;
         try {
             if (!loaded[code]) {
-                const res = await fetch(`assets/i18n/${code}.json?v=1`);
+                const res = await fetch(`assets/i18n/${code}.json?v=2`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 loaded[code] = await res.json();
             }

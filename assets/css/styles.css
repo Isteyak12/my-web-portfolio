@@ -1148,6 +1148,17 @@ ul li strong {
     outline: none;
 }
 
+.campus-portal {
+    color: #ffc27a;
+    border-color: rgba(255, 194, 122, 0.5);
+}
+
+.campus-portal:hover,
+.campus-portal:focus-visible {
+    border-color: #ffc27a;
+    box-shadow: 0 0 18px rgba(255, 194, 122, 0.35);
+}
+
 /* ---------- contact ---------- */
 .contact-lede {
     margin: 0 0 22px;
@@ -2673,5 +2684,105 @@ html:lang(bn) body * {
 
     .project-header {
         flex-wrap: wrap;
+    }
+}
+
+/* ========== SHORTCUTS (tea = café, drone = 3D drone; above the language button) ========== */
+.shortcuts {
+    position: fixed;
+    left: 14px;
+    bottom: 134px;
+    z-index: 11;
+    display: grid;
+    gap: 9px;
+}
+
+.shortcut {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: var(--tone);
+    background: rgba(14, 20, 28, 0.92);
+    border-radius: 11px;
+    box-shadow: 0 0 0 1.5px var(--tone);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shortcut-tea {
+    --tone: #ff7ac8;
+}
+
+.shortcut-drone {
+    --tone: #7ee8c8;
+}
+
+html[data-theme="overdrive"] .shortcut-drone {
+    --tone: #ffb347;
+}
+
+.shortcut svg {
+    width: 24px;
+    height: 24px;
+}
+
+.shortcut:hover,
+.shortcut:focus-visible {
+    transform: scale(1.08);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--tone), 0 0 18px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.shortcut-tip {
+    position: absolute;
+    left: calc(100% + 12px);
+    padding: 7px 12px;
+    font: 600 13px/1 var(--font-body);
+    white-space: nowrap;
+    color: #fff;
+    background: rgba(20, 24, 31, 0.98);
+    border-radius: 9px;
+    box-shadow: 0 0 0 1px var(--tone);
+    opacity: 0;
+    transform: translateX(-5px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.shortcut:hover .shortcut-tip,
+.shortcut:focus-visible .shortcut-tip {
+    opacity: 1;
+    transform: none;
+}
+
+.steam {
+    animation: tea-steam 2.4s ease-in-out infinite;
+}
+
+.steam + .steam {
+    animation-delay: -1.2s;
+}
+
+@keyframes tea-steam {
+    0%, 100% { opacity: 0.25; transform: translateY(1.5px); }
+    50% { opacity: 1; transform: translateY(-1px); }
+}
+
+@media (max-width: 600px) {
+    .shortcut {
+        width: 34px;
+        height: 34px;
+    }
+
+    .shortcut svg {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .steam {
+        animation: none;
     }
 }

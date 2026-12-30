@@ -11,7 +11,7 @@
     <script>
         try { if (localStorage.getItem('portfolio-theme') === 'overdrive') document.documentElement.setAttribute('data-theme', 'overdrive'); } catch (e) {}
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=3">
+    <link rel="stylesheet" href="assets/css/styles.css?v=4">
     <script>document.documentElement.classList.add('geo-pending');</script>
     <link rel="stylesheet" href="assets/css/overdrive.css?v=1">
     <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
@@ -37,9 +37,9 @@
             <li><a href="#professional-experience"><span class="nav-icon">💼</span>Professional Experience</a></li>
             <li><a href="#research"><span class="nav-icon">🔬</span>Research</a></li>
             <li><a href="#projects"><span class="nav-icon">🚀</span>Projects</a></li>
+            <li><a href="#model"><span class="nav-icon">🕹️</span>Playground</a></li>
             <li><a href="#skills"><span class="nav-icon">🛠️</span>Skills</a></li>
             <li><a href="#education"><span class="nav-icon">🎓</span>Education</a></li>
-            <li><a href="#additional-projects"><span class="nav-icon">📁</span>Additional Projects</a></li>
             <li><a href="#leadership-experience"><span class="nav-icon">🌟</span>Leadership Experience</a></li>
             <li><a href="/blogs"><span class="nav-icon">✍️</span>Blog</a></li>
             <li><a href="#contact"><span class="nav-icon">✉️</span>Contact</a></li>
@@ -588,45 +588,6 @@
                 </div>
             </div>
         </section>
-        <section id="additional-projects" class="additional-projects-section">
-            <h2>Additional Projects</h2>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Docker Containerization & CI/CD</h3>
-                    <span class="project-date">August 2023 – Present</span>
-                </div>
-                <p class="project-description">
-                    Orchestrated <strong>Docker containers for Python web applications</strong>, ensuring seamless deployment across environments. Implemented robust <strong>CI/CD workflow using GitHub Actions</strong>, automating build and deployment processes for web apps and data structure implementations.
-                </p>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Docker</span>
-                    <span class="tech-tag">GitHub Actions</span>
-                    <span class="tech-tag">CI/CD</span>
-                    <span class="tech-tag">Python</span>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">NASA Space Apps Hackathon</h3>
-                    <span class="project-date">Windsor Edition | September 2023</span>
-                </div>
-                <p class="project-description">
-                    Cleaned and converted database to <strong>JSON format using Streamlit</strong>. Implemented user-friendly search functionality for data retrieval and automated machine-independent digital resume web page portfolio.
-                </p>
-                <div class="project-tech-stack">
-                    <span class="tech-tag">Streamlit</span>
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">JSON</span>
-                    <span class="tech-tag">Data Processing</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Isteyak12/SpaceApps2023" target="_blank" rel="noopener" class="project-link">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="" class="project-link-icon">
-                        View Repository
-                    </a>
-                </div>
-            </div>
-        </section>
         <section id="leadership-experience" class="leadership-section">
             <h2>Leadership & Community Impact</h2>
             <div class="leadership-card">
@@ -703,7 +664,7 @@
             </div>
         </section> -->
         <section id="model" class="model-section">
-            <!-- <h2>3D Model</h2> -->
+            <h2>Playground</h2>
             <a href="/cafe" class="cafe-portal">
                 <div id="model-container" aria-hidden="true"></div>
                 <span class="cafe-portal-label">step into the pixel café &rarr;</span>
@@ -715,6 +676,10 @@
             <a href="/bat" class="fly-portal">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12.5 C8 9.5 5 9 2 10.5 C3.6 11.5 4 13 3.8 14.5 C5.4 13.6 6.6 14 7 15.6 C8 14.4 9 14.2 10 14.6 Z" fill="currentColor"/><path d="M14 12.5 C16 9.5 19 9 22 10.5 C20.4 11.5 20 13 20.2 14.5 C18.6 13.6 17.4 14 17 15.6 C16 14.4 15 14.2 14 14.6 Z" fill="currentColor"/><path d="M9.6 9.6 L10.2 6 L11.8 8.6 Z M14.4 9.6 L13.8 6 L12.2 8.6 Z" fill="currentColor"/><ellipse cx="12" cy="12.5" rx="3" ry="3.6" fill="currentColor"/></svg>
                 watch a bat solve code &rarr;
+            </a>
+            <a href="campus.html" class="fly-portal campus-portal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a5 5 0 0 1 4.6 7A4.3 4.3 0 0 1 15.5 17.5h-7a4.3 4.3 0 0 1-1.1-8A5 5 0 0 1 12 2.5z" fill="currentColor"/><path d="M12 12v9.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                walk around campus &rarr;
             </a>
         </section>
         <section id="contact" class="contact-section">
@@ -809,6 +774,18 @@
         <img src="assets/images/chill-cigar.webp" data-venue-src="assets/images/chill-cusec.webp" alt="" class="chill-figure" width="210" height="216">
     </button>
 
+    <!-- Shortcuts to the café and the drone, above the language button -->
+    <nav class="shortcuts" aria-label="Playground shortcuts">
+        <a href="cafe.html" class="shortcut shortcut-tea">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M8.5 7.5c-1.2-1.4 1.2-2.4 0-4"/><path class="steam" d="M12.5 7.5c-1.2-1.4 1.2-2.4 0-4"/><path d="M4 10.5h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor" fill-opacity="0.25"/><path d="M17 11.5h1.4a2.3 2.3 0 0 1 0 4.6h-1.6M3 22h15"/></svg>
+            <span class="shortcut-tip">Pixel café</span>
+        </a>
+        <a href="drone.html" class="shortcut shortcut-drone">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="19" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 7.2l2.6 2.6M16.8 7.2l-2.6 2.6M7.2 16.8l2.6-2.6M16.8 16.8l-2.6-2.6" stroke="currentColor" stroke-width="1.6"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2" fill="currentColor"/></svg>
+            <span class="shortcut-tip">3D drone</span>
+        </a>
+    </nav>
+
     <!-- Language switch, filled in by language.js -->
     <div class="lang" id="lang" translate="no"></div>
 
@@ -871,7 +848,7 @@
     <script src="assets/js/stick-arena.js"></script>
     <!-- <script src="assets/js/sky-hopper.js"></script> -->
     <script type="module" src="assets/js/model.js"></script>
-    <script src="assets/js/language.js?v=1"></script>
+    <script src="assets/js/language.js?v=2"></script>
     <script src="assets/js/geo-title.js?v=4"></script>
     <script src="assets/js/binary-field.js?v=1"></script>
     <script src="assets/js/badge-links.js?v=1"></script>

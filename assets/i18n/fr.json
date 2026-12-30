@@ -4,7 +4,6 @@
  "Projects": "Projets",
  "Skills": "Compétences",
  "Education": "Formation",
- "Additional Projects": "Autres projets",
  "Leadership Experience": "Leadership",
  "Blog": "Blog",
  "Contact": "Contact",
@@ -72,11 +71,6 @@
  "University of Windsor": "Université de Windsor",
  "Transferred Credits from <strong>Independent University, Bangladesh</strong> (January 2021 – August 2022)": "Crédits transférés de l’<strong>Independent University, Bangladesh</strong> (janvier 2021 – août 2022)",
  "Earned <strong>Dean's Awards</strong> for Fall 2021 and Winter 2022": "<strong>Prix du doyen</strong> pour l’automne 2021 et l’hiver 2022",
- "Docker Containerization &amp; CI/CD": "Conteneurisation Docker et CI/CD",
- "Orchestrated <strong>Docker containers for Python web applications</strong>, ensuring seamless deployment across environments. Implemented robust <strong>CI/CD workflow using GitHub Actions</strong>, automating build and deployment processes for web apps and data structure implementations.": "Orchestration de <strong>conteneurs Docker pour des applications web en Python</strong>, avec un déploiement fluide dans tous les environnements. Mise en place d’un <strong>flux CI/CD robuste avec GitHub Actions</strong>, qui automatise la compilation et le déploiement d’applications web et d’implémentations de structures de données.",
- "NASA Space Apps Hackathon": "Hackathon NASA Space Apps",
- "Windsor Edition | September 2023": "Édition de Windsor | September 2023",
- "Cleaned and converted database to <strong>JSON format using Streamlit</strong>. Implemented user-friendly search functionality for data retrieval and automated machine-independent digital resume web page portfolio.": "Nettoyage et conversion d’une base de données au <strong>format JSON avec Streamlit</strong>. Ajout d’une recherche facile à utiliser et automatisation d’un portfolio web servant de CV numérique, indépendant de la machine.",
  "Leadership &amp; Community Impact": "Leadership et engagement communautaire",
  "ACM Club Event Assistant": "Assistanat événementiel, club ACM",
  "Spearheaded event operations for the university's premier computer science organization, orchestrating <strong>10+ high-impact technology events annually</strong> that consistently achieved <strong>70%+ student participation</strong>. Directed cross-functional teams across venue logistics, technical setup, and community outreach—building a thriving tech ecosystem that connected hundreds of students with cutting-edge CS concepts and industry trends.": "Pilotage des événements de la principale organisation d’informatique de l’université, avec <strong>plus de 10 événements technologiques majeurs par an</strong> et une <strong>participation étudiante constante de plus de 70 %</strong>. Direction d’équipes chargées de la logistique, de l’installation technique et de la communication, pour bâtir une communauté techno dynamique qui a rapproché des centaines d’étudiants et d’étudiantes des concepts de pointe et des tendances du secteur.",
@@ -121,5 +115,9 @@
  "Something went wrong sending that. Please try the Email me link instead.": "L’envoi a échoué. Utilisez plutôt le lien « M’écrire ».",
  "Ask me anything...": "Posez-moi une question...",
  "Chat with me!": "Discutons !",
- "just chill": "tranquille"
+ "just chill": "tranquille",
+ "Playground": "Terrain de jeu",
+ "Pixel café": "Café pixel",
+ "3D drone": "Drone 3D",
+ "walk around campus →": "se balader sur le campus →"
 }

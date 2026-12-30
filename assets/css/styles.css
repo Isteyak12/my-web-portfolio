@@ -419,7 +419,7 @@ header > .intro-section {
     display: inline-block;
     overflow: hidden;
     white-space: nowrap;
-    max-width: 23ch;
+    max-width: var(--typed, 23ch);
     border-right: 3px solid #4da6ff;
     animation: terminal-type-loop 6s linear 0.3s infinite,
                terminal-caret 0.8s step-end infinite;
@@ -428,8 +428,8 @@ header > .intro-section {
 @keyframes terminal-type-loop {
     0%   { max-width: 0; }
     3%   { max-width: 0; animation-timing-function: steps(23, end); }
-    35%  { max-width: 23ch; }
-    65%  { max-width: 23ch; animation-timing-function: steps(23, end); }
+    35%  { max-width: var(--typed, 23ch); }
+    65%  { max-width: var(--typed, 23ch); animation-timing-function: steps(23, end); }
     97%  { max-width: 0; }
     100% { max-width: 0; }
 }
@@ -441,7 +441,7 @@ header > .intro-section {
 
 @media (prefers-reduced-motion: reduce) {
     .terminal-typed {
-        max-width: 23ch;
+        max-width: var(--typed, 23ch);
         animation: terminal-caret 0.8s step-end infinite;
     }
 }
@@ -1831,7 +1831,7 @@ section {
 .job-points li:hover {
     position: relative;
     margin-bottom: 0;
-    padding-left: 26px;
+    padding-inline-start: 26px;
     font-size: inherit;
     line-height: 1.7;
 }
@@ -1840,7 +1840,7 @@ section {
 .job-points li::before {
     content: '';
     position: absolute;
-    left: 5px;
+    inset-inline-start: 5px;
     top: 0.62em;
     width: 8px;
     height: 8px;
@@ -1854,7 +1854,7 @@ section {
 .job-points li:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: 8.5px;
+    inset-inline-start: 8.5px;
     top: calc(0.62em + 12px);
     bottom: calc(-0.62em - 8px);
     width: 1px;
@@ -2013,8 +2013,9 @@ section {
 
 .meow-bubble {
     position: absolute;
-    bottom: 100%;
-    margin-bottom: 6px;
+    /* beside the cat, so it never covers the language button above */
+    left: calc(100% + 10px);
+    bottom: 14px;
     background: rgba(30, 144, 255, 0.9);
     color: #fff;
     padding: 6px 14px;
@@ -2023,7 +2024,7 @@ section {
     font-weight: 600;
     white-space: nowrap;
     opacity: 0;
-    transform: translateY(6px) scale(0.8);
+    transform: translateX(-6px) scale(0.8);
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
     box-shadow: 0 4px 16px rgba(30, 144, 255, 0.3);
@@ -2032,16 +2033,16 @@ section {
 .meow-bubble::after {
     content: '';
     position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
     border: 6px solid transparent;
-    border-top-color: rgba(30, 144, 255, 0.9);
+    border-right-color: rgba(30, 144, 255, 0.9);
 }
 
 .meow-bubble.show {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
 }
 
 /* ========== CHATBOT ========== */
@@ -2498,5 +2499,179 @@ html[data-theme="overdrive"] .research-journal {
 
     .chill-smoke {
         display: none;
+    }
+}
+
+/* ========== LANGUAGE SWITCH (just above the cat) ========== */
+.lang {
+    --lang-accent: #5db3ff;
+    position: fixed;
+    left: 14px;
+    bottom: 88px;
+    z-index: 12;
+    font: 600 13px/1 var(--font-body);
+}
+
+.lang button {
+    font: inherit;
+    color: #fff;
+    background: none;
+    border: 0;
+}
+
+.lang button:focus-visible {
+    outline: 2px solid var(--lang-accent);
+    outline-offset: 2px;
+}
+
+.lang-open {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 11px 0 8px;
+    background: rgba(14, 20, 28, 0.92) !important;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1.5px var(--lang-accent);
+}
+
+.lang-open svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--lang-accent);
+    stroke-width: 1.8;
+}
+
+.lang-list {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    width: 158px;
+    padding: 6px 0;
+    background: rgba(20, 24, 31, 0.98);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    transform-origin: 20px 100%;
+    animation: lang-pop 0.18s ease-out;
+}
+
+.lang-list[hidden],
+.lang-toggle[hidden] {
+    display: none;
+}
+
+@keyframes lang-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.94); }
+}
+
+.lang-list button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 7px 12px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.lang-list button:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.lang-list button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 3px 0 0 var(--lang-accent);
+}
+
+.lang-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 26px;
+    color: #0c1420;
+    background: var(--lang-accent);
+    border-radius: 7px;
+}
+
+.lang-toggle {
+    display: flex;
+    padding: 3px;
+    background: rgba(14, 20, 28, 0.92);
+    border-radius: 10px;
+    box-shadow: 0 0 0 1.5px var(--lang-accent);
+}
+
+.lang-toggle button {
+    width: 36px;
+    height: 30px;
+    border-radius: 7px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle button[aria-pressed="true"] {
+    color: #0c1420;
+    background: var(--lang-accent);
+}
+
+html[data-theme="overdrive"] .lang {
+    --lang-accent: #ff9a3c;
+}
+
+html:lang(ar) {
+    --font-body: 'Inter', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+    --font-heading: 'Space Grotesk', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+}
+
+html:lang(bn) {
+    --font-body: 'Inter', 'Noto Sans Bengali', 'Nirmala UI', sans-serif;
+    --font-heading: 'Space Grotesk', 'Noto Sans Bengali', 'Nirmala UI', sans-serif;
+}
+
+/* spaced-out letters would break Arabic and Bengali words apart */
+html:lang(ar) body *,
+html:lang(bn) body * {
+    letter-spacing: 0 !important;
+}
+
+/* off-screen on the side that can't be scrolled to */
+[dir="rtl"] .contact-hp {
+    left: auto;
+    right: -9999px;
+}
+
+[dir="rtl"] :is(p, li, .bio-main) {
+    text-align: start;
+}
+
+[dir="rtl"] :is(.arena-touch-controls, .stat-number, .stat-value) {
+    direction: ltr;
+}
+
+[dir="rtl"] .terminal-typed {
+    border-right: 0;
+    border-left: 3px solid #4da6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-list {
+        animation: none;
+    }
+}
+
+@media (max-width: 600px) {
+    /* icon only, so it covers less of the page */
+    .lang-open {
+        width: 34px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .lang-now {
+        display: none;
+    }
+
+    .project-header {
+        flex-wrap: wrap;
     }
 }

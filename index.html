@@ -11,9 +11,9 @@
     <script>
         try { if (localStorage.getItem('portfolio-theme') === 'overdrive') document.documentElement.setAttribute('data-theme', 'overdrive'); } catch (e) {}
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=2">
+    <link rel="stylesheet" href="assets/css/styles.css?v=3">
     <script>document.documentElement.classList.add('geo-pending');</script>
-    <link rel="stylesheet" href="assets/css/overdrive.css">
+    <link rel="stylesheet" href="assets/css/overdrive.css?v=1">
     <link rel="icon" href="assets/images/favicon2.ico" type="image/x-icon">
     <script type="importmap">
         {
@@ -809,6 +809,9 @@
         <img src="assets/images/chill-cigar.webp" data-venue-src="assets/images/chill-cusec.webp" alt="" class="chill-figure" width="210" height="216">
     </button>
 
+    <!-- Language switch, filled in by language.js -->
+    <div class="lang" id="lang" translate="no"></div>
+
     <!-- Tiny cat at the bottom -->
     <div class="cat-container" id="cat">
         <div class="meow-bubble" id="meow-bubble">Meow! 🐾</div>
@@ -868,7 +871,8 @@
     <script src="assets/js/stick-arena.js"></script>
     <!-- <script src="assets/js/sky-hopper.js"></script> -->
     <script type="module" src="assets/js/model.js"></script>
-    <script src="assets/js/geo-title.js?v=3"></script>
+    <script src="assets/js/language.js?v=1"></script>
+    <script src="assets/js/geo-title.js?v=4"></script>
     <script src="assets/js/binary-field.js?v=1"></script>
     <script src="assets/js/badge-links.js?v=1"></script>
     <script src="assets/js/repo-thumbs.js?v=1"></script>

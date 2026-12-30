@@ -304,7 +304,7 @@ html[data-theme="overdrive"] .meow-bubble {
 }
 
 html[data-theme="overdrive"] .meow-bubble::after {
-    border-top-color: rgba(255, 135, 30, 0.9);
+    border-right-color: rgba(255, 135, 30, 0.9);
 }
 
 html[data-theme="overdrive"] .chatbot-toggle {

@@ -14,6 +14,7 @@
 
     // near the CUSEC venue the figure above the chatbot holds a conference ticket instead of a cigar
     const showVenueFigure = () => {
+        document.dispatchEvent(new Event('site:venue')); // language.js switches to its EN | FR toggle
         const figure = document.getElementById('chill');
         const img = figure?.querySelector('[data-venue-src]');
         if (!img) return;

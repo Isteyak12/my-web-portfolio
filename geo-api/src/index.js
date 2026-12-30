@@ -3,6 +3,8 @@
 // Cloudflare attaches an approximate location to every request (request.cf); only
 // yes/no answers are returned, and nothing is stored.
 
+import job from './private-job.json'; // { html, words }, kept out of this public repo
+
 const ALLOWED_ORIGINS = new Set([
     'https://isteyak.com',
     'https://www.isteyak.com',
@@ -44,6 +46,11 @@ function listed(ip, env) {
         .some((known) => (known.endsWith(':') ? ip.startsWith(known) : ip === known));
 }
 
+// ---------- date-limited experience entry ----------
+// Everyone gets it from 7 to 9 January 2027 (Montréal time), nobody before or after.
+const JOB_FROM = Date.parse('2027-01-07T00:00:00-05:00');
+const JOB_UNTIL = Date.parse('2027-01-10T00:00:00-05:00');
+
 export default {
     async fetch(request, env) {
         const origin = request.headers.get('Origin') || '';
@@ -58,6 +65,13 @@ export default {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
 
         const url = new URL(request.url);
+        if (request.method === 'GET' && url.pathname === '/job') {
+            // ?now=2027-01-08T12:00:00Z previews another moment, but only when running locally
+            const preview = env.DEV_MODE === '1' && url.searchParams.get('now');
+            const now = preview ? Date.parse(preview) : Date.now();
+            const open = now >= JOB_FROM && now < JOB_UNTIL;
+            return new Response(open ? JSON.stringify(job) : null, { status: open ? 200 : 204, headers });
+        }
         if (request.method !== 'GET' || url.pathname !== '/geo') {
             return new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers });
         }

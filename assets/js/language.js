@@ -17,6 +17,7 @@
     const KEY = 'portfolio-lang';
     const root = document.documentElement;
     const loaded = { en: {} };
+    let extra = {}; // translations that arrive together with late content (event-job.js)
     let lang = 'en';
     let wanted = 'en';
 
@@ -65,7 +66,7 @@
 
     function translated(source) {
         if (lang === 'en') return source;
-        const words = loaded[lang];
+        const words = { ...loaded[lang], ...extra[lang] };
         const key = tidy(source);
         if (!key) return source;
         const month = new Intl.DateTimeFormat(`${lang}-u-nu-latn-ca-gregory`, { month: 'long' });
@@ -158,6 +159,8 @@
         }
         render(code);
     }
+
+    document.addEventListener('site:words', (e) => { extra = e.detail; });
 
     // geo-title.js announces the CUSEC venue: only English and French there
     document.addEventListener('site:venue', () => {

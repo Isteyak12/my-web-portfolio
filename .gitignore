@@ -2,3 +2,5 @@ node_modules/
 .wrangler/
 .dev.vars
 .env
+# text that the geo-api worker only shows on certain dates
+geo-api/src/private-job.json
